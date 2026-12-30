@@ -1,0 +1,97 @@
+{
+  "generated_at": "2026-12-30T01:56:51.669971+00:00",
+  "query_ms": 4258,
+  "total_rows_analyzed": 49334,
+  "urban_rural": [
+    {
+      "area": "urbano",
+      "count": 36399,
+      "pct": 73.8
+    },
+    {
+      "area": "rural",
+      "count": 12935,
+      "pct": 26.2
+    }
+  ],
+  "top_departments": [
+    {
+      "department": "San Salvador",
+      "count": 13190,
+      "pct": 26.7
+    },
+    {
+      "department": "La Libertad",
+      "count": 6493,
+      "pct": 13.2
+    },
+    {
+      "department": "Santa Ana",
+      "count": 4661,
+      "pct": 9.4
+    },
+    {
+      "department": "Sonsonate",
+      "count": 3994,
+      "pct": 8.1
+    },
+    {
+      "department": "San Miguel",
+      "count": 3732,
+      "pct": 7.6
+    },
+    {
+      "department": "Ahuachapán",
+      "count": 2939,
+      "pct": 6.0
+    },
+    {
+      "department": "Usulután",
+      "count": 2628,
+      "pct": 5.3
+    },
+    {
+      "department": "La Paz",
+      "count": 2614,
+      "pct": 5.3
+    }
+  ],
+  "education": [
+    {
+      "level": "bachillerato",
+      "count": 15153,
+      "pct": 30.7
+    },
+    {
+      "level": "primaria",
+      "count": 12071,
+      "pct": 24.5
+    },
+    {
+      "level": "secundaria",
+      "count": 8741,
+      "pct": 17.7
+    },
+    {
+      "level": "universitario",
+      "count": 5958,
+      "pct": 12.1
+    },
+    {
+      "level": "ninguno",
+      "count": 5739,
+      "pct": 11.6
+    },
+    {
+      "level": "tecnico",
+      "count": 1315,
+      "pct": 2.7
+    }
+  ],
+  "icp_universe": {
+    "accounting_clerks_urban": 178,
+    "smb_owners_urban": 8558,
+    "logistics_ops_urban": 1280,
+    "mentions_dgii_total": 5
+  }
+}

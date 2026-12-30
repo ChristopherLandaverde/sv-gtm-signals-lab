@@ -1,0 +1,101 @@
+{
+  "generated_at": "2026-12-30T00:05:24.902746+00:00",
+  "pipeline_runtime_ms": 14624,
+  "nemotron_query_ms": 2824,
+  "personas_loaded": 75,
+  "personas_by_cohort": {
+    "accounting_clerks": 25,
+    "logistics_ops": 25,
+    "smb_owners": 25
+  },
+  "accounts_total": 50,
+  "duplicates_caught": 6,
+  "needs_human_review_count": 24,
+  "needs_human_review_pct": 48.0,
+  "avg_data_completeness_pct": 93.6,
+  "priority_tier_counts": {
+    "P1": 16,
+    "P2": 11,
+    "P3": 23
+  },
+  "chaos_breakdown": {
+    "chaos_conflicting_signal": 5,
+    "chaos_dead_domain": 4,
+    "chaos_fuzzy_duplicate": 6,
+    "chaos_personal_email": 9,
+    "chaos_rate_limit_429": 3,
+    "clean": 23
+  },
+  "api_telemetry": [
+    {
+      "api": "world_bank",
+      "indicator": "IT.NET.USER.ZS",
+      "latency_ms": 325,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "api": "world_bank",
+      "indicator": "NY.GDP.PCAP.CD",
+      "latency_ms": 173,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "api": "world_bank",
+      "indicator": "SL.ISV.IFRM.ZS",
+      "latency_ms": 250,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "api": "imf_datamapper",
+      "indicator": "NGDP_RPCH",
+      "latency_ms": 1114,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "api": "imf_datamapper",
+      "indicator": "PCPIPCH",
+      "latency_ms": 518,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "api": "osm_overpass",
+      "municipality": "San Salvador Centro",
+      "latency_ms": 457,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "api": "osm_overpass",
+      "municipality": "La Libertad Sur (Santa Tecla)",
+      "latency_ms": 144,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "api": "osm_overpass",
+      "municipality": "La Libertad Este (Antiguo Cuscatlán)",
+      "latency_ms": 141,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "api": "osm_overpass",
+      "municipality": "San Salvador Este (Soyapango)",
+      "latency_ms": 146,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "api": "osm_overpass",
+      "municipality": "San Miguel Centro",
+      "latency_ms": 144,
+      "fallback_used": false,
+      "error": null
+    }
+  ]
+}

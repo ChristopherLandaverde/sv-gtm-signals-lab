@@ -1,0 +1,110 @@
+{
+  "generated_at": "2026-12-30T00:05:24.902746+00:00",
+  "world_bank": {
+    "internet_penetration_pct": {
+      "value": 82.24,
+      "year": "2025",
+      "indicator": "IT.NET.USER.ZS",
+      "source": "live_world_bank"
+    },
+    "gdp_per_capita_usd": {
+      "value": 5766.73,
+      "year": "2025",
+      "indicator": "NY.GDP.PCAP.CD",
+      "source": "live_world_bank"
+    },
+    "informal_employment_pct": {
+      "value": 59.5,
+      "year": "2023",
+      "indicator": "SL.ISV.IFRM.ZS",
+      "source": "fallback"
+    }
+  },
+  "imf": {
+    "real_gdp_growth_pct": {
+      "value": 4.5,
+      "year": "2026",
+      "indicator": "NGDP_RPCH",
+      "source": "live_imf"
+    },
+    "inflation_cpi_pct": {
+      "value": 2.7,
+      "year": "2026",
+      "indicator": "PCPIPCH",
+      "source": "live_imf"
+    }
+  },
+  "overpass_hubs": [
+    {
+      "municipality": "San Salvador Centro",
+      "department": "San Salvador",
+      "commercial_nodes_osm": 766,
+      "source": "live_overpass"
+    },
+    {
+      "municipality": "La Libertad Sur (Santa Tecla)",
+      "department": "La Libertad",
+      "commercial_nodes_osm": 199,
+      "source": "live_overpass"
+    },
+    {
+      "municipality": "La Libertad Este (Antiguo Cuscatlán)",
+      "department": "La Libertad",
+      "commercial_nodes_osm": 144,
+      "source": "live_overpass"
+    },
+    {
+      "municipality": "San Salvador Este (Soyapango)",
+      "department": "San Salvador",
+      "commercial_nodes_osm": 327,
+      "source": "live_overpass"
+    },
+    {
+      "municipality": "San Miguel Centro",
+      "department": "San Miguel",
+      "commercial_nodes_osm": 132,
+      "source": "live_overpass"
+    }
+  ],
+  "economic_anchors": [
+    {
+      "cohort_slug": "accounting_clerks",
+      "label": "San Salvador Tax & Accounting Clerks",
+      "min_wage_usd": 408.8,
+      "loaded_cost_usd": 475.2,
+      "informal_share_pct": 59.5,
+      "internet_penetration_pct": 82.24,
+      "gdp_per_capita_usd": 5766.73,
+      "real_gdp_growth_pct": 4.5,
+      "inflation_cpi_pct": 2.7,
+      "macro_note": "Heavy monthly DGII declaration deadlines; compares any SaaS fee against the $408.80/mo commerce/services wage floor and free DGII portal.",
+      "refreshed_at": "2026-12-30T00:05:24.902746+00:00"
+    },
+    {
+      "cohort_slug": "smb_owners",
+      "label": "La Libertad & San Salvador SMB Owners",
+      "min_wage_usd": 408.8,
+      "loaded_cost_usd": 475.2,
+      "informal_share_pct": 59.5,
+      "internet_penetration_pct": 82.24,
+      "gdp_per_capita_usd": 5766.73,
+      "real_gdp_growth_pct": 4.5,
+      "inflation_cpi_pct": 2.7,
+      "macro_note": "USD-dollarized tight cash flow; high WhatsApp reliance; skeptical of US SaaS subscriptions or agencies promising vague ROI.",
+      "refreshed_at": "2026-12-30T00:05:24.902746+00:00"
+    },
+    {
+      "cohort_slug": "logistics_ops",
+      "label": "Logistics & Operations Coordinators",
+      "min_wage_usd": 408.8,
+      "loaded_cost_usd": 475.2,
+      "informal_share_pct": 59.5,
+      "internet_penetration_pct": 82.24,
+      "gdp_per_capita_usd": 5766.73,
+      "real_gdp_growth_pct": 4.5,
+      "inflation_cpi_pct": 2.7,
+      "macro_note": "High dispatch volume across San Salvador / Santa Tecla / San Miguel corridors; needs DTE remission notes (notas de remisión) without slowing drivers.",
+      "refreshed_at": "2026-12-30T00:05:24.902746+00:00"
+    }
+  ]
+}

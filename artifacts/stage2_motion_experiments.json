@@ -1,0 +1,378 @@
+{
+  "stage": "stage2b_multi_motion_codex",
+  "timestamp": "2026-12-30T00:32:55.970342+00:00",
+  "name_stripping_guardrail_applied": true,
+  "by_scenario": {
+    "dte_invoicing": {
+      "scenario_id": "dte_invoicing",
+      "title": "DTE Electronic Invoicing & Tax Sync",
+      "accounts_tested": 6,
+      "arm_a_avg_stiffness_score": 5.0,
+      "arm_b_avg_stiffness_score": 0.83,
+      "stiffness_reduction_pct": 83.4,
+      "arm_a_avg_do_nothing": 4.33,
+      "arm_b_avg_do_nothing": 2.33,
+      "avg_latency_ms": 14125.2,
+      "avg_est_api_cost_usd": 0.000708,
+      "persona_name_leaks": 1,
+      "sample_run": {
+        "hypothesis_id": "HYP-ACC-001",
+        "account_id": "ACC-001",
+        "company_name": "Ferretería El Sol",
+        "cohort_slug": "smb_owners",
+        "signal_type": "dte_limit_hit",
+        "priority_tier": "P1",
+        "needs_human_review": false,
+        "latency_ms": 14376,
+        "est_tokens_in": 1130,
+        "est_tokens_out": 900,
+        "est_api_cost_usd": 0.000709,
+        "mode": "codex_cli_cached",
+        "evaluation": {
+          "arm_a_opener_es": "Hola, equipo de Ferretería El Sol: ayudo a negocios como el suyo a optimizar sus procesos y escalar sus operaciones. ¿Agendamos una llamada de 30 minutos para mostrarles cómo podemos impulsar el crecimiento de su empresa?",
+          "arm_a_stiffness_flags": [
+            "Unnatural pronoun mix: formal «su» alongside informal «podemos» implied as a generic pitch voice.",
+            "Literal English SaaS calques: «optimizar sus procesos», «escalar sus operaciones» and «impulsar el crecimiento».",
+            "No local operational vocabulary: no DGII, DTE, factura electrónica or WhatsApp.",
+            "No acknowledgment of tight cash flow or subscription sensitivity.",
+            "Generic US SaaS CTA: asks for a 30-minute call instead of a low-friction WhatsApp or DTE check."
+          ],
+          "arm_a_stiffness_score": 5,
+          "arm_a_do_nothing_score": 4,
+          "arm_b_opener_es": "Hola, ¿qué tal? Vi que Ferretería El Sol ya lleva bastante movimiento de factura electrónica. Si esos 495 DTE de los últimos 30 días ya les están topando el límite, puedo revisar con ustedes por WhatsApp qué opción tienen para seguir facturando sin meterse de entrada en otro gasto fijo. ¿Les sirve que lo veamos?",
+          "arm_b_opener_en_gloss": "Hi, how’s it going? I noticed Ferretería El Sol has solid e-invoice activity. If those 495 DTEs in the last 30 days are bringing you up against the limit, I can check over WhatsApp what options you have to keep invoicing without taking on another fixed cost upfront. Would it help to look at it together?",
+          "arm_b_stiffness_flags": [
+            "Somewhat broad «qué opción tienen»; a concrete next step or exact limit is not verified.",
+            "Does not name DGII or monthly declaration, though it uses local DTE and factura electrónica terms."
+          ],
+          "arm_b_stiffness_score": 1,
+          "arm_b_do_nothing_score": 2,
+          "operator_relief": "Keep issuing electronic invoices when volume is near the limit, with less manual checking and fewer interruptions to the day’s sales.",
+          "owner_friction": "The owner may avoid a new subscription or a sales conversation if the limit has not caused a real interruption and the cost or benefit is unclear.",
+          "register_rewrites": [
+            {
+              "stiff_phrase": "«Agendamos una llamada de 30 minutos»",
+              "salvadoran_rewrite": "«Si le parece, revisamos por WhatsApp si ya están cerca del límite de DTE.»",
+              "why_en": "A short, specific WhatsApp check asks for less time and ties the conversation to an actual invoicing concern."
+            },
+            {
+              "stiff_phrase": "«Optimizar sus procesos y escalar sus operaciones»",
+              "salvadoran_rewrite": "«Seguir facturando cuando se acerquen al límite, sin sumar otro gasto fijo de entrada.»",
+              "why_en": "It replaces vague SaaS promises with the immediate operational outcome and acknowledges cash-flow pressure."
+            }
+          ],
+          "surviving_angle": "“At 495 DTEs in 30 days, check whether Ferretería El Sol is nearing its invoicing limit before adding another fixed cost.”",
+          "field_questions": [
+            "What happens in your day when electronic invoicing gets close to its limit? (¿Qué pasa en el día a día cuando la factura electrónica se acerca al límite?)",
+            "How do you currently keep track of DTE volume and any monthly DGII tasks? (¿Cómo llevan el control de los DTE y de las gestiones mensuales con la DGII?)",
+            "What would need to be clear for you to consider paying for help with this? (¿Qué tendría que quedar claro para considerar pagar por ayuda con esto?)"
+          ]
+        }
+      }
+    },
+    "whatsapp_crm_ops": {
+      "scenario_id": "whatsapp_crm_ops",
+      "title": "WhatsApp-to-CRM Order & Delivery Ops",
+      "accounts_tested": 2,
+      "arm_a_avg_stiffness_score": 4.5,
+      "arm_b_avg_stiffness_score": 0.0,
+      "stiffness_reduction_pct": 100.0,
+      "arm_a_avg_do_nothing": 3.5,
+      "arm_b_avg_do_nothing": 2.5,
+      "avg_latency_ms": 15100.0,
+      "avg_est_api_cost_usd": 0.000583,
+      "persona_name_leaks": 0,
+      "sample_run": {
+        "scenario_id": "whatsapp_crm_ops",
+        "hypothesis_id": "HYP-WHAT-ACC-006",
+        "account_id": "ACC-006",
+        "company_name": "Importadora La Libertad",
+        "cohort_slug": "logistics_ops",
+        "latency_ms": 14898,
+        "est_api_cost_usd": 0.000589,
+        "mode": "codex_cli_cached",
+        "evaluation": {
+          "arm_a_opener_es": "Hola, ¿cómo están? Ayudamos a empresas como Importadora La Libertad a optimizar su flujo de pedidos y escalar su negocio con una solución integral de CRM. ¿Agendamos una demo de 30 minutos por Zoom para mostrarles cómo podemos transformar sus operaciones?",
+          "arm_a_stiffness_flags": [
+            "Literal English SaaS calques: “optimizar su flujo,” “escalar su negocio,” and “solución integral”",
+            "Generic SaaS CTA asks for a 30-minute Zoom demo",
+            "Does not address WhatsApp number continuity, warehouse retraining, or seat-based CRM cost",
+            "Missing local workflow terms such as despacho, notas de remisión, and motoristas"
+          ],
+          "arm_a_stiffness_score": 5,
+          "arm_a_do_nothing_score": 2,
+          "arm_b_opener_es": "Buenas, equipo de Importadora La Libertad. ¿Cómo están llevando hoy los pedidos que entran por WhatsApp hasta el despacho y la entrega, incluidas las notas de remisión para los motoristas? Estamos evaluando una forma de ordenar ese seguimiento en un CRM sin cambiar el número de WhatsApp. Si les sirve, podemos revisar por aquí un pedido de ejemplo y ver si encaja con cómo trabajan; sin compromiso de mover todo ni de agregar usuarios pagados de entrada.",
+          "arm_b_opener_en_gloss": "Hello, Importadora La Libertad team. How are you currently taking orders that come in through WhatsApp through dispatch and delivery, including delivery notes for drivers? We’re evaluating a way to organize that tracking in a CRM without changing the WhatsApp number. If useful, we can review one sample order here and see whether it fits how you work, with no commitment to move everything or add paid seats upfront.",
+          "arm_b_stiffness_flags": [],
+          "arm_b_stiffness_score": 0,
+          "arm_b_do_nothing_score": 2,
+          "operator_relief": "Keeps the active WhatsApp number and familiar order flow while giving the 16-person team a shared view from incoming pedido to dispatch and delivery.",
+          "owner_friction": "Even with 580 monthly orders, setup, staff retraining, and recurring per-seat fees may outweigh the benefit if the current WhatsApp process is working adequately.",
+          "register_rewrites": [
+            {
+              "stiff_phrase": "Optimizar su flujo de pedidos",
+              "salvadoran_rewrite": "Ordenar el seguimiento de los pedidos que entran por WhatsApp",
+              "why_en": "Uses plain operational language and names the actual channel."
+            },
+            {
+              "stiff_phrase": "Agendamos una demo de 30 minutos por Zoom",
+              "salvadoran_rewrite": "Si les sirve, revisamos por aquí un pedido de ejemplo",
+              "why_en": "Offers a low-friction WhatsApp check instead of a generic meeting."
+            }
+          ],
+          "surviving_angle": "Show whether one WhatsApp order can be tracked through despacho and entrega, with its nota de remisión, without changing the number or forcing all 16 users onto paid seats.",
+          "field_questions": [
+            "¿Cómo pasan hoy un pedido de WhatsApp desde que lo reciben hasta que se entrega?",
+            "¿En qué parte del proceso suelen tener que volver a buscar información o confirmar algo con bodega o con los motoristas?",
+            "Si revisáramos un pedido reciente, ¿qué tendría que quedar registrado para que les resultara útil?"
+          ]
+        }
+      }
+    },
+    "payroll_isss_afp": {
+      "scenario_id": "payroll_isss_afp",
+      "title": "SMB Payroll, ISSS & AFP Compliance",
+      "accounts_tested": 2,
+      "arm_a_avg_stiffness_score": 4.5,
+      "arm_b_avg_stiffness_score": 0.0,
+      "stiffness_reduction_pct": 100.0,
+      "arm_a_avg_do_nothing": 3.0,
+      "arm_b_avg_do_nothing": 3.5,
+      "avg_latency_ms": 14650.5,
+      "avg_est_api_cost_usd": 0.000557,
+      "persona_name_leaks": 0,
+      "sample_run": {
+        "scenario_id": "payroll_isss_afp",
+        "hypothesis_id": "HYP-PAYR-ACC-004",
+        "account_id": "ACC-004",
+        "company_name": "Clínica Dental Escalón",
+        "cohort_slug": "smb_owners",
+        "latency_ms": 13340,
+        "est_api_cost_usd": 0.000528,
+        "mode": "codex_cli_cached",
+        "evaluation": {
+          "arm_a_opener_es": "Hola, Clínica Dental Escalón. Ayudamos a optimizar su flujo de nómina y escalar su negocio con una solución integral. ¿Podemos agendar una demo de 30 minutos para mostrarles cómo automatizar sus procesos?",
+          "arm_a_stiffness_flags": [
+            "Calco SaaS: «optimizar su flujo» y «escalar su negocio»",
+            "Vocabulario operativo local ausente: no menciona planilla, quincena, ISSS ni AFP",
+            "No reconoce el costo mensual de planilla ni la sensibilidad a interrupciones",
+            "CTA de demo de 30 minutos, con más fricción que una consulta por WhatsApp"
+          ],
+          "arm_a_stiffness_score": 4,
+          "arm_a_do_nothing_score": 4,
+          "arm_b_opener_es": "Buen día, equipo de Clínica Dental Escalón. ¿Cómo están llevando la planilla de sus 7 colaboradores y los pagos de ISSS y AFP: con Excel o con apoyo de contador? Si les sirve, podemos revisar por WhatsApp qué les toma más tiempo y si hay algo que se pueda simplificar sin cambiar su proceso de golpe.",
+          "arm_b_opener_en_gloss": "Good morning, Clínica Dental Escalón team. How are you handling payroll for your seven employees and ISSS and AFP payments: with Excel or help from an accountant? If useful, we can review by WhatsApp what takes the most time and whether anything can be simplified without abruptly changing your process.",
+          "arm_b_stiffness_flags": [],
+          "arm_b_stiffness_score": 0,
+          "arm_b_do_nothing_score": 3,
+          "operator_relief": "Could reduce time spent checking payroll and ISSS/AFP tasks while preserving the current Excel or accountant workflow during an initial review.",
+          "owner_friction": "Any new monthly cost competes with tight cash flow; changing a working process or risking payroll disruption may feel harder than continuing with Excel or an accountant.",
+          "register_rewrites": [
+            {
+              "stiff_phrase": "Optimice su flujo de nómina",
+              "salvadoran_rewrite": "Revise cómo están llevando la planilla y la quincena",
+              "why_en": "Uses familiar payroll terms and invites a practical check instead of a vague SaaS promise."
+            },
+            {
+              "stiff_phrase": "Agende una demo de 30 minutos",
+              "salvadoran_rewrite": "Si les sirve, lo vemos por WhatsApp en unos mensajes",
+              "why_en": "Keeps the next step low effort and fits common local business communication."
+            }
+          ],
+          "surviving_angle": "Offer a brief WhatsApp review of the existing planilla and ISSS/AFP routine, focused on time spent and possible errors, with no assumption that the clinic wants to replace its accountant or Excel.",
+          "field_questions": [
+            "¿Cómo llevan hoy la planilla y las gestiones de ISSS y AFP?",
+            "¿Qué parte del proceso les toma más tiempo durante la quincena?",
+            "Cuando algo se atrasa o hay que corregirlo, ¿cómo lo resuelven actualmente?"
+          ]
+        }
+      }
+    }
+  },
+  "runs": [
+    {
+      "scenario_id": "payroll_isss_afp",
+      "hypothesis_id": "HYP-PAYR-ACC-004",
+      "account_id": "ACC-004",
+      "company_name": "Clínica Dental Escalón",
+      "cohort_slug": "smb_owners",
+      "latency_ms": 13340,
+      "est_api_cost_usd": 0.000528,
+      "mode": "codex_cli_cached",
+      "evaluation": {
+        "arm_a_opener_es": "Hola, Clínica Dental Escalón. Ayudamos a optimizar su flujo de nómina y escalar su negocio con una solución integral. ¿Podemos agendar una demo de 30 minutos para mostrarles cómo automatizar sus procesos?",
+        "arm_a_stiffness_flags": [
+          "Calco SaaS: «optimizar su flujo» y «escalar su negocio»",
+          "Vocabulario operativo local ausente: no menciona planilla, quincena, ISSS ni AFP",
+          "No reconoce el costo mensual de planilla ni la sensibilidad a interrupciones",
+          "CTA de demo de 30 minutos, con más fricción que una consulta por WhatsApp"
+        ],
+        "arm_a_stiffness_score": 4,
+        "arm_a_do_nothing_score": 4,
+        "arm_b_opener_es": "Buen día, equipo de Clínica Dental Escalón. ¿Cómo están llevando la planilla de sus 7 colaboradores y los pagos de ISSS y AFP: con Excel o con apoyo de contador? Si les sirve, podemos revisar por WhatsApp qué les toma más tiempo y si hay algo que se pueda simplificar sin cambiar su proceso de golpe.",
+        "arm_b_opener_en_gloss": "Good morning, Clínica Dental Escalón team. How are you handling payroll for your seven employees and ISSS and AFP payments: with Excel or help from an accountant? If useful, we can review by WhatsApp what takes the most time and whether anything can be simplified without abruptly changing your process.",
+        "arm_b_stiffness_flags": [],
+        "arm_b_stiffness_score": 0,
+        "arm_b_do_nothing_score": 3,
+        "operator_relief": "Could reduce time spent checking payroll and ISSS/AFP tasks while preserving the current Excel or accountant workflow during an initial review.",
+        "owner_friction": "Any new monthly cost competes with tight cash flow; changing a working process or risking payroll disruption may feel harder than continuing with Excel or an accountant.",
+        "register_rewrites": [
+          {
+            "stiff_phrase": "Optimice su flujo de nómina",
+            "salvadoran_rewrite": "Revise cómo están llevando la planilla y la quincena",
+            "why_en": "Uses familiar payroll terms and invites a practical check instead of a vague SaaS promise."
+          },
+          {
+            "stiff_phrase": "Agende una demo de 30 minutos",
+            "salvadoran_rewrite": "Si les sirve, lo vemos por WhatsApp en unos mensajes",
+            "why_en": "Keeps the next step low effort and fits common local business communication."
+          }
+        ],
+        "surviving_angle": "Offer a brief WhatsApp review of the existing planilla and ISSS/AFP routine, focused on time spent and possible errors, with no assumption that the clinic wants to replace its accountant or Excel.",
+        "field_questions": [
+          "¿Cómo llevan hoy la planilla y las gestiones de ISSS y AFP?",
+          "¿Qué parte del proceso les toma más tiempo durante la quincena?",
+          "Cuando algo se atrasa o hay que corregirlo, ¿cómo lo resuelven actualmente?"
+        ]
+      }
+    },
+    {
+      "scenario_id": "whatsapp_crm_ops",
+      "hypothesis_id": "HYP-WHAT-ACC-006",
+      "account_id": "ACC-006",
+      "company_name": "Importadora La Libertad",
+      "cohort_slug": "logistics_ops",
+      "latency_ms": 14898,
+      "est_api_cost_usd": 0.000589,
+      "mode": "codex_cli_cached",
+      "evaluation": {
+        "arm_a_opener_es": "Hola, ¿cómo están? Ayudamos a empresas como Importadora La Libertad a optimizar su flujo de pedidos y escalar su negocio con una solución integral de CRM. ¿Agendamos una demo de 30 minutos por Zoom para mostrarles cómo podemos transformar sus operaciones?",
+        "arm_a_stiffness_flags": [
+          "Literal English SaaS calques: “optimizar su flujo,” “escalar su negocio,” and “solución integral”",
+          "Generic SaaS CTA asks for a 30-minute Zoom demo",
+          "Does not address WhatsApp number continuity, warehouse retraining, or seat-based CRM cost",
+          "Missing local workflow terms such as despacho, notas de remisión, and motoristas"
+        ],
+        "arm_a_stiffness_score": 5,
+        "arm_a_do_nothing_score": 2,
+        "arm_b_opener_es": "Buenas, equipo de Importadora La Libertad. ¿Cómo están llevando hoy los pedidos que entran por WhatsApp hasta el despacho y la entrega, incluidas las notas de remisión para los motoristas? Estamos evaluando una forma de ordenar ese seguimiento en un CRM sin cambiar el número de WhatsApp. Si les sirve, podemos revisar por aquí un pedido de ejemplo y ver si encaja con cómo trabajan; sin compromiso de mover todo ni de agregar usuarios pagados de entrada.",
+        "arm_b_opener_en_gloss": "Hello, Importadora La Libertad team. How are you currently taking orders that come in through WhatsApp through dispatch and delivery, including delivery notes for drivers? We’re evaluating a way to organize that tracking in a CRM without changing the WhatsApp number. If useful, we can review one sample order here and see whether it fits how you work, with no commitment to move everything or add paid seats upfront.",
+        "arm_b_stiffness_flags": [],
+        "arm_b_stiffness_score": 0,
+        "arm_b_do_nothing_score": 2,
+        "operator_relief": "Keeps the active WhatsApp number and familiar order flow while giving the 16-person team a shared view from incoming pedido to dispatch and delivery.",
+        "owner_friction": "Even with 580 monthly orders, setup, staff retraining, and recurring per-seat fees may outweigh the benefit if the current WhatsApp process is working adequately.",
+        "register_rewrites": [
+          {
+            "stiff_phrase": "Optimizar su flujo de pedidos",
+            "salvadoran_rewrite": "Ordenar el seguimiento de los pedidos que entran por WhatsApp",
+            "why_en": "Uses plain operational language and names the actual channel."
+          },
+          {
+            "stiff_phrase": "Agendamos una demo de 30 minutos por Zoom",
+            "salvadoran_rewrite": "Si les sirve, revisamos por aquí un pedido de ejemplo",
+            "why_en": "Offers a low-friction WhatsApp check instead of a generic meeting."
+          }
+        ],
+        "surviving_angle": "Show whether one WhatsApp order can be tracked through despacho and entrega, with its nota de remisión, without changing the number or forcing all 16 users onto paid seats.",
+        "field_questions": [
+          "¿Cómo pasan hoy un pedido de WhatsApp desde que lo reciben hasta que se entrega?",
+          "¿En qué parte del proceso suelen tener que volver a buscar información o confirmar algo con bodega o con los motoristas?",
+          "Si revisáramos un pedido reciente, ¿qué tendría que quedar registrado para que les resultara útil?"
+        ]
+      }
+    },
+    {
+      "scenario_id": "whatsapp_crm_ops",
+      "hypothesis_id": "HYP-WHAT-ACC-003",
+      "account_id": "ACC-003",
+      "company_name": "Distribuidora Cuscatlán Express",
+      "cohort_slug": "logistics_ops",
+      "latency_ms": 15302,
+      "est_api_cost_usd": 0.000577,
+      "mode": "codex_cli_cached",
+      "evaluation": {
+        "arm_a_opener_es": "Hola, equipo de Distribuidora Cuscatlán Express. Ayudamos a empresas como la suya a optimizar su flujo de pedidos, escalar sus operaciones y centralizar todo en una solución integral de CRM. ¿Podemos agendar una demo de 30 minutos para mostrarles cómo mejorar la eficiencia de su negocio?",
+        "arm_a_stiffness_flags": [
+          "Literal English SaaS calques: «optimizar su flujo», «escalar sus operaciones» y «solución integral».",
+          "No menciona WhatsApp, pedidos, despacho, notas de remisión ni motoristas.",
+          "Ignora el temor a cambiar números activos, capacitar al personal o sumar costos por usuario.",
+          "CTA genérico de demo de 30 minutos."
+        ],
+        "arm_a_stiffness_score": 4,
+        "arm_a_do_nothing_score": 5,
+        "arm_b_opener_es": "Buen día, equipo de Distribuidora Cuscatlán Express. En operación de pedidos por WhatsApp, a veces cuesta dejar claro qué ya se confirmó, qué va para despacho y qué lleva cada motorista. Estamos explorando una forma de ordenar ese seguimiento con el equipo, sin cambiar el número que ya usan ni cobrar por cada usuario. ¿Les serviría revisar por WhatsApp cómo llevan hoy los pedidos y las notas de remisión?",
+        "arm_b_opener_en_gloss": "Good morning, Distribuidora Cuscatlán Express team. With orders coming in through WhatsApp, it can be hard to keep clear what’s confirmed, what’s ready for dispatch, and what each driver is carrying. We’re exploring a way to organize that follow-up with the team, without changing the number you already use or charging per user. Would it be useful to review over WhatsApp how you currently handle orders and delivery notes?",
+        "arm_b_stiffness_flags": [],
+        "arm_b_stiffness_score": 0,
+        "arm_b_do_nothing_score": 3,
+        "operator_relief": "Keep the active WhatsApp number and make order status, dispatch, and driver handoffs easier to track in one shared process.",
+        "owner_friction": "Staff retraining and any added monthly cost may outweigh the benefit if the current WhatsApp process is working well enough.",
+        "register_rewrites": [
+          {
+            "stiff_phrase": "Optimizar su flujo de pedidos",
+            "salvadoran_rewrite": "Tener más claro qué pedidos ya confirmaron y cuáles faltan por despachar",
+            "why_en": "Uses concrete order and dispatch language instead of an abstract SaaS promise."
+          },
+          {
+            "stiff_phrase": "Agendar una demo de 30 minutos",
+            "salvadoran_rewrite": "¿Les sirve que lo revisemos por WhatsApp con un ejemplo de cómo llevan hoy los pedidos?",
+            "why_en": "Offers a low-friction check tied to their current process."
+          }
+        ],
+        "surviving_angle": "Organize order-to-delivery follow-up while keeping the WhatsApp number the team already uses and avoiding per-seat pricing.",
+        "field_questions": [
+          "¿Cómo registran hoy los pedidos que entran por WhatsApp?",
+          "¿En qué momento se les hace más difícil saber qué está confirmado y qué ya salió a despacho?",
+          "¿Qué tendría que mantenerse igual para que un cambio en el seguimiento les resulte viable?"
+        ]
+      }
+    },
+    {
+      "scenario_id": "payroll_isss_afp",
+      "hypothesis_id": "HYP-PAYR-ACC-001",
+      "account_id": "ACC-001",
+      "company_name": "Ferretería El Sol",
+      "cohort_slug": "smb_owners",
+      "latency_ms": 15961,
+      "est_api_cost_usd": 0.000586,
+      "mode": "codex_cli_cached",
+      "evaluation": {
+        "arm_a_opener_es": "Hola, equipo de Ferretería El Sol: optimicen la gestión de su nómina con nuestra solución integral de payroll. Escalen su negocio, ahorren tiempo y mantengan todo en una plataforma fácil de usar. ¿Agendamos una demo de 30 minutos por Zoom?",
+        "arm_a_stiffness_flags": [
+          "Calco SaaS: «optimicen la gestión» y «solución integral».",
+          "Vocabulario genérico de nómina; omite planilla, quincena, ISSS y AFP.",
+          "No reconoce el costo mensual por trabajador ni la sensibilidad al flujo de caja.",
+          "CTA de demo por Zoom de 30 minutos, con fricción alta para un negocio pequeño."
+        ],
+        "arm_a_stiffness_score": 5,
+        "arm_a_do_nothing_score": 2,
+        "arm_b_opener_es": "Hola, equipo de Ferretería El Sol. ¿Cómo están llevando la planilla y las retenciones de ISSS y AFP cada quincena: en Excel o con apoyo de contador? Estamos conversando con negocios para entender qué parte les toma más tiempo o se les complica. Si les sirve, por WhatsApp podemos revisar primero cómo lo hacen y ver si hay algo que valga la pena simplificar, sin compromiso.",
+        "arm_b_opener_en_gloss": "Hello, Ferretería El Sol team. How are you handling payroll and ISSS and AFP deductions each pay period: in Excel or with an accountant’s help? We’re talking with businesses to understand which part takes the most time or causes trouble. If useful, we can first look at how you do it over WhatsApp and see whether anything is worth simplifying, with no commitment.",
+        "arm_b_stiffness_flags": [],
+        "arm_b_stiffness_score": 0,
+        "arm_b_do_nothing_score": 4,
+        "operator_relief": "A quick WhatsApp exchange can surface whether payroll, ISSS, or AFP work is already handled smoothly, so the operator avoids pushing a demo where there is no clear need.",
+        "owner_friction": "The owner may stick with Excel or an accountant because a new service can feel like another expense and a disruption to a familiar quincena routine; the opener asks about current practice before proposing change.",
+        "register_rewrites": [
+          {
+            "stiff_phrase": "Optimicen la gestión de su nómina",
+            "salvadoran_rewrite": "¿Cómo están llevando la planilla cada quincena?",
+            "why_en": "Uses familiar operational language and asks about the current process instead of making a broad efficiency claim."
+          },
+          {
+            "stiff_phrase": "Agendamos una demo de 30 minutos por Zoom",
+            "salvadoran_rewrite": "Si les sirve, lo revisamos primero por WhatsApp, sin compromiso.",
+            "why_en": "Offers a lower-effort next step that fits a small business and does not presume readiness for a meeting."
+          }
+        ],
+        "surviving_angle": "Ask whether quincena planilla and ISSS/AFP deductions are managed in Excel or with an accountant, then explore only the task they say is time-consuming or difficult.",
+        "field_questions": [
+          "¿Cómo llevan actualmente la planilla y las retenciones de ISSS y AFP en cada quincena?",
+          "¿Qué parte del proceso les toma más tiempo o les genera más vueltas?",
+          "¿Qué tendría que ofrecer una herramienta nueva para que les convenga cambiar su forma actual de trabajar?"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,327 @@
+{
+  "sampled_domains": 28,
+  "avg_latency_ms": 242.9,
+  "spf_adoption_pct": 82.1,
+  "mx_provider_distribution": {
+    "no_mx": 5,
+    "google_workspace": 6,
+    "cpanel_or_self_hosted": 6,
+    "microsoft_365": 11
+  },
+  "dmarc_policy_distribution": {
+    "missing": 6,
+    "reject": 11,
+    "quarantine": 3,
+    "none": 8
+  },
+  "domains": [
+    {
+      "domain": "dgii.gob.sv",
+      "dns_status": "nxdomain",
+      "mx_provider": "no_mx",
+      "mx_count": 0,
+      "spf_present": false,
+      "dmarc_policy": "missing",
+      "latency_ms": 301,
+      "error": null,
+      "sector": "Government / Tax"
+    },
+    {
+      "domain": "mh.gob.sv",
+      "dns_status": "valid_mx",
+      "mx_provider": "google_workspace",
+      "mx_count": 4,
+      "spf_present": true,
+      "dmarc_policy": "reject",
+      "latency_ms": 102,
+      "error": null,
+      "sector": "Government / Finance"
+    },
+    {
+      "domain": "bcr.gob.sv",
+      "dns_status": "valid_mx",
+      "mx_provider": "cpanel_or_self_hosted",
+      "mx_count": 1,
+      "spf_present": true,
+      "dmarc_policy": "reject",
+      "latency_ms": 225,
+      "error": null,
+      "sector": "Central Bank"
+    },
+    {
+      "domain": "bandesal.gob.sv",
+      "dns_status": "valid_mx",
+      "mx_provider": "cpanel_or_self_hosted",
+      "mx_count": 2,
+      "spf_present": true,
+      "dmarc_policy": "reject",
+      "latency_ms": 105,
+      "error": null,
+      "sector": "Development Bank"
+    },
+    {
+      "domain": "cel.gob.sv",
+      "dns_status": "valid_mx",
+      "mx_provider": "google_workspace",
+      "mx_count": 5,
+      "spf_present": true,
+      "dmarc_policy": "quarantine",
+      "latency_ms": 129,
+      "error": null,
+      "sector": "Energy Utility"
+    },
+    {
+      "domain": "camarasal.com",
+      "dns_status": "valid_mx",
+      "mx_provider": "microsoft_365",
+      "mx_count": 1,
+      "spf_present": true,
+      "dmarc_policy": "none",
+      "latency_ms": 263,
+      "error": null,
+      "sector": "Chamber of Commerce"
+    },
+    {
+      "domain": "fusades.org",
+      "dns_status": "valid_mx",
+      "mx_provider": "microsoft_365",
+      "mx_count": 1,
+      "spf_present": true,
+      "dmarc_policy": "quarantine",
+      "latency_ms": 288,
+      "error": null,
+      "sector": "Economic Think Tank"
+    },
+    {
+      "domain": "uca.edu.sv",
+      "dns_status": "valid_mx",
+      "mx_provider": "microsoft_365",
+      "mx_count": 1,
+      "spf_present": true,
+      "dmarc_policy": "reject",
+      "latency_ms": 102,
+      "error": null,
+      "sector": "Higher Education"
+    },
+    {
+      "domain": "ues.edu.sv",
+      "dns_status": "valid_mx",
+      "mx_provider": "google_workspace",
+      "mx_count": 5,
+      "spf_present": true,
+      "dmarc_policy": "reject",
+      "latency_ms": 209,
+      "error": null,
+      "sector": "Higher Education"
+    },
+    {
+      "domain": "esen.edu.sv",
+      "dns_status": "valid_mx",
+      "mx_provider": "microsoft_365",
+      "mx_count": 1,
+      "spf_present": true,
+      "dmarc_policy": "reject",
+      "latency_ms": 141,
+      "error": null,
+      "sector": "Business School"
+    },
+    {
+      "domain": "bancoagricola.com",
+      "dns_status": "valid_mx",
+      "mx_provider": "cpanel_or_self_hosted",
+      "mx_count": 3,
+      "spf_present": true,
+      "dmarc_policy": "reject",
+      "latency_ms": 1875,
+      "error": null,
+      "sector": "Banking"
+    },
+    {
+      "domain": "davivienda.com.sv",
+      "dns_status": "valid_mx",
+      "mx_provider": "google_workspace",
+      "mx_count": 6,
+      "spf_present": true,
+      "dmarc_policy": "reject",
+      "latency_ms": 94,
+      "error": null,
+      "sector": "Banking"
+    },
+    {
+      "domain": "baccredomatic.com",
+      "dns_status": "valid_mx",
+      "mx_provider": "microsoft_365",
+      "mx_count": 1,
+      "spf_present": true,
+      "dmarc_policy": "reject",
+      "latency_ms": 365,
+      "error": null,
+      "sector": "Banking"
+    },
+    {
+      "domain": "superselectos.com",
+      "dns_status": "valid_mx",
+      "mx_provider": "cpanel_or_self_hosted",
+      "mx_count": 1,
+      "spf_present": true,
+      "dmarc_policy": "none",
+      "latency_ms": 103,
+      "error": null,
+      "sector": "Retail / Grocery"
+    },
+    {
+      "domain": "siman.com",
+      "dns_status": "valid_mx",
+      "mx_provider": "microsoft_365",
+      "mx_count": 1,
+      "spf_present": true,
+      "dmarc_policy": "quarantine",
+      "latency_ms": 146,
+      "error": null,
+      "sector": "Retail / Department"
+    },
+    {
+      "domain": "almacenesvidri.com",
+      "dns_status": "nxdomain",
+      "mx_provider": "no_mx",
+      "mx_count": 0,
+      "spf_present": false,
+      "dmarc_policy": "missing",
+      "latency_ms": 143,
+      "error": null,
+      "sector": "Hardware / Retail"
+    },
+    {
+      "domain": "freundferreteria.com",
+      "dns_status": "valid_mx",
+      "mx_provider": "google_workspace",
+      "mx_count": 5,
+      "spf_present": true,
+      "dmarc_policy": "none",
+      "latency_ms": 123,
+      "error": null,
+      "sector": "Hardware / Retail"
+    },
+    {
+      "domain": "dollarcity.com",
+      "dns_status": "valid_mx",
+      "mx_provider": "microsoft_365",
+      "mx_count": 1,
+      "spf_present": true,
+      "dmarc_policy": "none",
+      "latency_ms": 154,
+      "error": null,
+      "sector": "Retail"
+    },
+    {
+      "domain": "diana.sv",
+      "dns_status": "no_mx",
+      "mx_provider": "no_mx",
+      "mx_count": 0,
+      "spf_present": false,
+      "dmarc_policy": "missing",
+      "latency_ms": 168,
+      "error": null,
+      "sector": "Food Manufacturing"
+    },
+    {
+      "domain": "aeroman.com.sv",
+      "dns_status": "valid_mx",
+      "mx_provider": "microsoft_365",
+      "mx_count": 1,
+      "spf_present": true,
+      "dmarc_policy": "reject",
+      "latency_ms": 142,
+      "error": null,
+      "sector": "Aviation / MRO"
+    },
+    {
+      "domain": "tigo.com.sv",
+      "dns_status": "valid_mx",
+      "mx_provider": "microsoft_365",
+      "mx_count": 1,
+      "spf_present": true,
+      "dmarc_policy": "none",
+      "latency_ms": 96,
+      "error": null,
+      "sector": "Telecom"
+    },
+    {
+      "domain": "claro.com.sv",
+      "dns_status": "valid_mx",
+      "mx_provider": "microsoft_365",
+      "mx_count": 1,
+      "spf_present": true,
+      "dmarc_policy": "reject",
+      "latency_ms": 360,
+      "error": null,
+      "sector": "Telecom"
+    },
+    {
+      "domain": "elsalvador.com",
+      "dns_status": "valid_mx",
+      "mx_provider": "cpanel_or_self_hosted",
+      "mx_count": 2,
+      "spf_present": true,
+      "dmarc_policy": "none",
+      "latency_ms": 167,
+      "error": null,
+      "sector": "Media"
+    },
+    {
+      "domain": "laprensagrafica.com",
+      "dns_status": "valid_mx",
+      "mx_provider": "google_workspace",
+      "mx_count": 1,
+      "spf_present": true,
+      "dmarc_policy": "none",
+      "latency_ms": 132,
+      "error": null,
+      "sector": "Media"
+    },
+    {
+      "domain": "diarioelmundo.sv",
+      "dns_status": "nxdomain",
+      "mx_provider": "no_mx",
+      "mx_count": 0,
+      "spf_present": false,
+      "dmarc_policy": "missing",
+      "latency_ms": 180,
+      "error": null,
+      "sector": "Media"
+    },
+    {
+      "domain": "asociacionbancaria.com.sv",
+      "dns_status": "nxdomain",
+      "mx_provider": "no_mx",
+      "mx_count": 0,
+      "spf_present": false,
+      "dmarc_policy": "missing",
+      "latency_ms": 174,
+      "error": null,
+      "sector": "Industry Association"
+    },
+    {
+      "domain": "coexport.com.sv",
+      "dns_status": "valid_mx",
+      "mx_provider": "cpanel_or_self_hosted",
+      "mx_count": 3,
+      "spf_present": true,
+      "dmarc_policy": "none",
+      "latency_ms": 264,
+      "error": null,
+      "sector": "Exporters Association"
+    },
+    {
+      "domain": "asi.com.sv",
+      "dns_status": "valid_mx",
+      "mx_provider": "microsoft_365",
+      "mx_count": 2,
+      "spf_present": true,
+      "dmarc_policy": "missing",
+      "latency_ms": 249,
+      "error": null,
+      "sector": "Industrial Association"
+    }
+  ]
+}

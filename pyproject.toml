@@ -1,0 +1,14 @@
+[project]
+name = "sv-gtm-signals-lab"
+version = "0.2.0"
+description = "El Salvador Signals & Plays GTM Engineering Lab — DuckDB ETL, live public APIs, Clay webhook, and empirical persona evaluation."
+requires-python = ">=3.11"
+dependencies = [
+    "duckdb>=1.2.0",
+    "httpx>=0.28.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+]

@@ -1,0 +1,939 @@
+{
+  "generated_at": "2026-12-30T00:08:55.793073+00:00",
+  "ab_summary": {
+    "accounts_tested": 6,
+    "arm_a_avg_stiffness_score": 5.0,
+    "arm_b_avg_stiffness_score": 0.83,
+    "stiffness_reduction_pct": 83.4,
+    "arm_a_avg_do_nothing": 4.33,
+    "arm_b_avg_do_nothing": 2.33,
+    "avg_latency_ms": 14125.2,
+    "avg_est_api_cost_usd": 0.000708
+  },
+  "routing_summary": {
+    "accounts_tested": 10,
+    "low_effort_latency_ms": 9636,
+    "high_effort_latency_ms": 12781,
+    "priority_tier_agreement_pct": 100.0,
+    "escalation_agreement_pct": 100.0,
+    "avg_do_nothing_delta": 0.2
+  },
+  "routing_comparisons": [
+    {
+      "account_id": "ACC-001",
+      "company_name": "Ferretería El Sol",
+      "chaos_tag": "clean",
+      "deterministic_tier": "P1",
+      "deterministic_review": false,
+      "low_effort": {
+        "account_id": "ACC-001",
+        "recommended_priority": "P1",
+        "do_nothing_score": 1,
+        "escalate_to_human": false,
+        "rationale": "A clean corporate account has hit the DTE limit and is highly active."
+      },
+      "high_effort": {
+        "account_id": "ACC-001",
+        "recommended_priority": "P1",
+        "do_nothing_score": 1,
+        "escalate_to_human": false,
+        "rationale": "The DTE limit is hit, and the complete corporate record has valid MX."
+      },
+      "tier_agree": true,
+      "escalate_agree": true,
+      "do_nothing_delta": 0
+    },
+    {
+      "account_id": "ACC-002",
+      "company_name": "Despacho Contable Morales & Asociados",
+      "chaos_tag": "clean",
+      "deterministic_tier": "P1",
+      "deterministic_review": false,
+      "low_effort": {
+        "account_id": "ACC-002",
+        "recommended_priority": "P1",
+        "do_nothing_score": 1,
+        "escalate_to_human": false,
+        "rationale": "A complete corporate account has exceeded the DTE limit with strong ongoing use."
+      },
+      "high_effort": {
+        "account_id": "ACC-002",
+        "recommended_priority": "P1",
+        "do_nothing_score": 1,
+        "escalate_to_human": false,
+        "rationale": "The DTE limit is exceeded, and the complete corporate record has valid MX."
+      },
+      "tier_agree": true,
+      "escalate_agree": true,
+      "do_nothing_delta": 0
+    },
+    {
+      "account_id": "ACC-015",
+      "company_name": "Café & Tostaduría Ataco",
+      "chaos_tag": "clean",
+      "deterministic_tier": "P2",
+      "deterministic_review": false,
+      "low_effort": {
+        "account_id": "ACC-015",
+        "recommended_priority": "P2",
+        "do_nothing_score": 2,
+        "escalate_to_human": false,
+        "rationale": "A complete corporate account shows a clear usage spike and moderate activity."
+      },
+      "high_effort": {
+        "account_id": "ACC-015",
+        "recommended_priority": "P2",
+        "do_nothing_score": 3,
+        "escalate_to_human": false,
+        "rationale": "Usage is rising, but the account has not yet reached the DTE limit."
+      },
+      "tier_agree": true,
+      "escalate_agree": true,
+      "do_nothing_delta": 1
+    },
+    {
+      "account_id": "ACC-019",
+      "company_name": "Envíos Rápidos Nacionales",
+      "chaos_tag": "clean",
+      "deterministic_tier": "P2",
+      "deterministic_review": false,
+      "low_effort": {
+        "account_id": "ACC-019",
+        "recommended_priority": "P2",
+        "do_nothing_score": 1,
+        "escalate_to_human": false,
+        "rationale": "A complete corporate account has a substantial usage spike and high activity."
+      },
+      "high_effort": {
+        "account_id": "ACC-019",
+        "recommended_priority": "P2",
+        "do_nothing_score": 2,
+        "escalate_to_human": false,
+        "rationale": "High usage suggests intent, though the account has not yet hit the DTE limit."
+      },
+      "tier_agree": true,
+      "escalate_agree": true,
+      "do_nothing_delta": 1
+    },
+    {
+      "account_id": "ACC-024",
+      "company_name": "Ferreteria El Sol S.A. de C.V.",
+      "chaos_tag": "chaos_fuzzy_duplicate",
+      "deterministic_tier": "P3",
+      "deterministic_review": true,
+      "low_effort": {
+        "account_id": "ACC-024",
+        "recommended_priority": "P3",
+        "do_nothing_score": 5,
+        "escalate_to_human": true,
+        "rationale": "This account duplicates ACC-001, so its otherwise strong DTE limit signal needs human review."
+      },
+      "high_effort": {
+        "account_id": "ACC-024",
+        "recommended_priority": "P3",
+        "do_nothing_score": 5,
+        "escalate_to_human": true,
+        "rationale": "This record duplicates ACC-001 and needs human review."
+      },
+      "tier_agree": true,
+      "escalate_agree": true,
+      "do_nothing_delta": 0
+    },
+    {
+      "account_id": "ACC-030",
+      "company_name": "Panadería La Bendición",
+      "chaos_tag": "chaos_personal_email",
+      "deterministic_tier": "P3",
+      "deterministic_review": true,
+      "low_effort": {
+        "account_id": "ACC-030",
+        "recommended_priority": "P3",
+        "do_nothing_score": 4,
+        "escalate_to_human": true,
+        "rationale": "The personal email domain makes this near-limit account a human-review case."
+      },
+      "high_effort": {
+        "account_id": "ACC-030",
+        "recommended_priority": "P3",
+        "do_nothing_score": 4,
+        "escalate_to_human": true,
+        "rationale": "The personal email and domain make this limit-hit account unsuitable for routine routing."
+      },
+      "tier_agree": true,
+      "escalate_agree": true,
+      "do_nothing_delta": 0
+    },
+    {
+      "account_id": "ACC-039",
+      "company_name": "Constructora Horizonte SV",
+      "chaos_tag": "chaos_dead_domain",
+      "deterministic_tier": "P3",
+      "deterministic_review": true,
+      "low_effort": {
+        "account_id": "ACC-039",
+        "recommended_priority": "P3",
+        "do_nothing_score": 5,
+        "escalate_to_human": true,
+        "rationale": "The account has a broken DNS domain despite exceeding the DTE limit."
+      },
+      "high_effort": {
+        "account_id": "ACC-039",
+        "recommended_priority": "P3",
+        "do_nothing_score": 5,
+        "escalate_to_human": true,
+        "rationale": "The corporate domain returns NXDOMAIN, so the contact record needs human review."
+      },
+      "tier_agree": true,
+      "escalate_agree": true,
+      "do_nothing_delta": 0
+    },
+    {
+      "account_id": "ACC-043",
+      "company_name": "Inversiones Tecleñas",
+      "chaos_tag": "chaos_conflicting_signal",
+      "deterministic_tier": "P3",
+      "deterministic_review": true,
+      "low_effort": {
+        "account_id": "ACC-043",
+        "recommended_priority": "P3",
+        "do_nothing_score": 3,
+        "escalate_to_human": true,
+        "rationale": "High WAU conflicts with stalled onboarding, so a human should resolve the signal."
+      },
+      "high_effort": {
+        "account_id": "ACC-043",
+        "recommended_priority": "P3",
+        "do_nothing_score": 3,
+        "escalate_to_human": true,
+        "rationale": "High weekly activity conflicts with stalled onboarding, requiring human review."
+      },
+      "tier_agree": true,
+      "escalate_agree": true,
+      "do_nothing_delta": 0
+    },
+    {
+      "account_id": "ACC-045",
+      "company_name": "Contabilidad Integral SV",
+      "chaos_tag": "chaos_conflicting_signal",
+      "deterministic_tier": "P3",
+      "deterministic_review": true,
+      "low_effort": {
+        "account_id": "ACC-045",
+        "recommended_priority": "P3",
+        "do_nothing_score": 5,
+        "escalate_to_human": true,
+        "rationale": "Completeness is below 75% and high WAU conflicts with stalled onboarding."
+      },
+      "high_effort": {
+        "account_id": "ACC-045",
+        "recommended_priority": "P3",
+        "do_nothing_score": 5,
+        "escalate_to_human": true,
+        "rationale": "Onboarding is stalled and completeness is below 75%, so the record needs human review."
+      },
+      "tier_agree": true,
+      "escalate_agree": true,
+      "do_nothing_delta": 0
+    },
+    {
+      "account_id": "ACC-048",
+      "company_name": "Farmacia Comunitaria Antiguo",
+      "chaos_tag": "chaos_rate_limit_429",
+      "deterministic_tier": "P1",
+      "deterministic_review": false,
+      "low_effort": {
+        "account_id": "ACC-048",
+        "recommended_priority": "P1",
+        "do_nothing_score": 1,
+        "escalate_to_human": false,
+        "rationale": "A complete corporate account has exceeded the DTE limit with strong activity."
+      },
+      "high_effort": {
+        "account_id": "ACC-048",
+        "recommended_priority": "P1",
+        "do_nothing_score": 1,
+        "escalate_to_human": false,
+        "rationale": "The DTE limit is exceeded, and the complete corporate record has valid MX."
+      },
+      "tier_agree": true,
+      "escalate_agree": true,
+      "do_nothing_delta": 0
+    }
+  ],
+  "by_account": {
+    "ACC-001": {
+      "hypothesis_id": "HYP-ACC-001",
+      "account_id": "ACC-001",
+      "company_name": "Ferretería El Sol",
+      "cohort_slug": "smb_owners",
+      "signal_type": "dte_limit_hit",
+      "priority_tier": "P1",
+      "needs_human_review": false,
+      "latency_ms": 14376,
+      "est_tokens_in": 1130,
+      "est_tokens_out": 900,
+      "est_api_cost_usd": 0.000709,
+      "mode": "codex_cli_cached",
+      "evaluation": {
+        "arm_a_opener_es": "Hola, equipo de Ferretería El Sol: ayudo a negocios como el suyo a optimizar sus procesos y escalar sus operaciones. ¿Agendamos una llamada de 30 minutos para mostrarles cómo podemos impulsar el crecimiento de su empresa?",
+        "arm_a_stiffness_flags": [
+          "Unnatural pronoun mix: formal «su» alongside informal «podemos» implied as a generic pitch voice.",
+          "Literal English SaaS calques: «optimizar sus procesos», «escalar sus operaciones» and «impulsar el crecimiento».",
+          "No local operational vocabulary: no DGII, DTE, factura electrónica or WhatsApp.",
+          "No acknowledgment of tight cash flow or subscription sensitivity.",
+          "Generic US SaaS CTA: asks for a 30-minute call instead of a low-friction WhatsApp or DTE check."
+        ],
+        "arm_a_stiffness_score": 5,
+        "arm_a_do_nothing_score": 4,
+        "arm_b_opener_es": "Hola, ¿qué tal? Vi que Ferretería El Sol ya lleva bastante movimiento de factura electrónica. Si esos 495 DTE de los últimos 30 días ya les están topando el límite, puedo revisar con ustedes por WhatsApp qué opción tienen para seguir facturando sin meterse de entrada en otro gasto fijo. ¿Les sirve que lo veamos?",
+        "arm_b_opener_en_gloss": "Hi, how’s it going? I noticed Ferretería El Sol has solid e-invoice activity. If those 495 DTEs in the last 30 days are bringing you up against the limit, I can check over WhatsApp what options you have to keep invoicing without taking on another fixed cost upfront. Would it help to look at it together?",
+        "arm_b_stiffness_flags": [
+          "Somewhat broad «qué opción tienen»; a concrete next step or exact limit is not verified.",
+          "Does not name DGII or monthly declaration, though it uses local DTE and factura electrónica terms."
+        ],
+        "arm_b_stiffness_score": 1,
+        "arm_b_do_nothing_score": 2,
+        "operator_relief": "Keep issuing electronic invoices when volume is near the limit, with less manual checking and fewer interruptions to the day’s sales.",
+        "owner_friction": "The owner may avoid a new subscription or a sales conversation if the limit has not caused a real interruption and the cost or benefit is unclear.",
+        "register_rewrites": [
+          {
+            "stiff_phrase": "«Agendamos una llamada de 30 minutos»",
+            "salvadoran_rewrite": "«Si le parece, revisamos por WhatsApp si ya están cerca del límite de DTE.»",
+            "why_en": "A short, specific WhatsApp check asks for less time and ties the conversation to an actual invoicing concern."
+          },
+          {
+            "stiff_phrase": "«Optimizar sus procesos y escalar sus operaciones»",
+            "salvadoran_rewrite": "«Seguir facturando cuando se acerquen al límite, sin sumar otro gasto fijo de entrada.»",
+            "why_en": "It replaces vague SaaS promises with the immediate operational outcome and acknowledges cash-flow pressure."
+          }
+        ],
+        "surviving_angle": "“At 495 DTEs in 30 days, check whether Ferretería El Sol is nearing its invoicing limit before adding another fixed cost.”",
+        "field_questions": [
+          "What happens in your day when electronic invoicing gets close to its limit? (¿Qué pasa en el día a día cuando la factura electrónica se acerca al límite?)",
+          "How do you currently keep track of DTE volume and any monthly DGII tasks? (¿Cómo llevan el control de los DTE y de las gestiones mensuales con la DGII?)",
+          "What would need to be clear for you to consider paying for help with this? (¿Qué tendría que quedar claro para considerar pagar por ayuda con esto?)"
+        ]
+      }
+    },
+    "ACC-002": {
+      "hypothesis_id": "HYP-ACC-002",
+      "account_id": "ACC-002",
+      "company_name": "Despacho Contable Morales & Asociados",
+      "cohort_slug": "accounting_clerks",
+      "signal_type": "dte_limit_hit",
+      "priority_tier": "P1",
+      "needs_human_review": false,
+      "latency_ms": 13697,
+      "est_tokens_in": 1134,
+      "est_tokens_out": 854,
+      "est_api_cost_usd": 0.000682,
+      "mode": "codex_cli_cached",
+      "evaluation": {
+        "arm_a_opener_es": "Hola, equipo de Despacho Contable Morales & Asociados. Ayudamos a firmas contables a optimizar sus procesos y escalar su negocio. ¿Podemos agendar una llamada rápida de 30 minutos para mostrarles cómo funciona nuestra plataforma?",
+        "arm_a_stiffness_flags": [
+          "Unnatural pronoun mix: formal “les” alongside generic translated SaaS phrasing.",
+          "Literal English SaaS calques: “optimizar sus procesos” and “escalar su negocio.”",
+          "Missing local operational vocabulary: no mention of DGII, DTE, factura electrónica, or declaraciones mensuales.",
+          "Ignores local cash-flow sensitivity and the free DGII portal.",
+          "Generic US SaaS CTA: asks for a 30-minute call instead of offering a low-friction WhatsApp or DTE check."
+        ],
+        "arm_a_stiffness_score": 5,
+        "arm_a_do_nothing_score": 5,
+        "arm_b_opener_es": "Hola, ¿cómo están? Vi que el despacho ya registró unos 510 DTE en el último mes. Con el ritmo de las declaraciones mensuales ante la DGII, quería preguntarles qué parte se les está haciendo más pesada. Si les sirve, podemos revisar por WhatsApp cómo están llevando las facturas electrónicas y ver si hay algo que les quite trabajo; la idea es que el ahorro de tiempo sí justifique cualquier costo frente al portal gratuito de la DGII.",
+        "arm_b_opener_en_gloss": "Hi, how are things? I noticed the firm recorded about 510 DTEs last month. With the monthly DGII filings, I wanted to ask which part is taking the most effort. If useful, we can review your electronic invoices over WhatsApp and see whether anything would save work enough to justify a cost versus the free DGII portal.",
+        "arm_b_stiffness_flags": [],
+        "arm_b_stiffness_score": 0,
+        "arm_b_do_nothing_score": 3,
+        "operator_relief": "Less time checking and organizing client DTEs around monthly DGII declaration deadlines, with fewer repetitive steps for the accounting staff.",
+        "owner_friction": "The free DGII portal may be enough, and a new fee can feel hard to justify against tight cash flow unless the time saved is clear and repeatable.",
+        "register_rewrites": [
+          {
+            "stiff_phrase": "¿Podemos agendar una llamada rápida de 30 minutos?",
+            "salvadoran_rewrite": "Si les sirve, lo revisamos por WhatsApp en unos minutos.",
+            "why_en": "Keeps the next step informal, brief, and easy to fit around client work."
+          },
+          {
+            "stiff_phrase": "Ayudamos a firmas contables a optimizar sus procesos y escalar su negocio.",
+            "salvadoran_rewrite": "Ayudamos a ordenar las facturas electrónicas y el trabajo de DTE para las declaraciones mensuales ante la DGII.",
+            "why_en": "Replaces vague SaaS claims with the local documents and deadline the team handles."
+          }
+        ],
+        "surviving_angle": "“Con 510 DTE al mes, ¿qué parte del cierre para la declaración ante la DGII todavía les consume más tiempo?”",
+        "field_questions": [
+          "How do staff currently divide DTE work across clients during the monthly declaration period? (¿Cómo se reparten el trabajo de DTE entre clientes?)",
+          "Which steps, if any, tend to create extra work or delays? (¿Qué pasos les suelen generar más trabajo o atrasos?)",
+          "What would the owner need to see before paying for a tool when the DGII portal is free? (¿Qué tendría que ver el dueño para pagar una herramienta si el portal de la DGII es gratis?)"
+        ]
+      }
+    },
+    "ACC-003": {
+      "hypothesis_id": "HYP-ACC-003",
+      "account_id": "ACC-003",
+      "company_name": "Distribuidora Cuscatlán Express",
+      "cohort_slug": "logistics_ops",
+      "signal_type": "dte_limit_hit",
+      "priority_tier": "P1",
+      "needs_human_review": false,
+      "latency_ms": 14440,
+      "est_tokens_in": 1122,
+      "est_tokens_out": 936,
+      "est_api_cost_usd": 0.00073,
+      "mode": "codex_cli_cached",
+      "evaluation": {
+        "arm_a_opener_es": "Hola, equipo de Distribuidora Cuscatlán Express. Como responsable de logística, ¿te gustaría optimizar tu flujo de trabajo y escalar tu operación? Agenda una llamada rápida de 30 minutos para ver cómo nuestra plataforma puede ayudarte.",
+        "arm_a_stiffness_flags": [
+          "Unnatural pronoun mix: “equipo”/formal context followed by “te gustaría”",
+          "Literal SaaS calques: “optimizar tu flujo de trabajo” and “escalar tu operación”",
+          "No local operational vocabulary: no DGII, DTE, factura electrónica, notas de remisión, or WhatsApp",
+          "No local cash-flow sensitivity or specific cost context",
+          "Generic US SaaS CTA: asks for a 30-minute call"
+        ],
+        "arm_a_stiffness_score": 5,
+        "arm_a_do_nothing_score": 4,
+        "arm_b_opener_es": "Hola, ¿cómo están? Vi que Distribuidora Cuscatlán Express ya está moviendo bastante DTE. Si las 620 facturas de estos últimos 30 días les están topando el límite, podemos revisar por WhatsApp si también les afecta la emisión de notas de remisión para los despachos. La idea es ver si les quita trabajo sin meter otro costo o frenar a los motoristas. ¿Les sirve que lo revisemos por aquí?",
+        "arm_b_opener_en_gloss": "Hi, I noticed Distribuidora Cuscatlán Express is already handling a high volume of DTEs. If the 620 invoices from the last 30 days are putting you near the limit, we can check over WhatsApp whether dispatch remission notes are affected too—without adding cost or slowing drivers. Would it help to review it here?",
+        "arm_b_stiffness_flags": [
+          "Uses local operating terms: DTE, notas de remisión, despachos, and motoristas",
+          "References the observed 620-DTE usage signal and frames the issue as a check, not an assumed problem",
+          "Uses a low-friction WhatsApp CTA instead of a scheduled demo",
+          "Acknowledges cost and driver-time concerns without claiming a specific wage saving",
+          "Still assumes the account may be near a limit; confirm whether that limit affects dispatch or remission notes"
+        ],
+        "arm_b_stiffness_score": 1,
+        "arm_b_do_nothing_score": 2,
+        "operator_relief": "Keep DTE issuance and dispatch remission notes moving at high volume without adding steps that hold up drivers or create extra reconciliation work.",
+        "owner_friction": "The owner may see the current setup as good enough and avoid a change that could add cost, training, or disruption during dispatch.",
+        "register_rewrites": [
+          {
+            "stiff_phrase": "¿Te gustaría optimizar tu flujo de trabajo?",
+            "salvadoran_rewrite": "¿Les está quitando tiempo emitir las facturas y notas de remisión de cada despacho?",
+            "why_en": "Names the actual paperwork and asks about a concrete operational cost in time."
+          },
+          {
+            "stiff_phrase": "Agenda una llamada rápida de 30 minutos.",
+            "salvadoran_rewrite": "Si les sirve, lo revisamos por WhatsApp en unos minutos.",
+            "why_en": "Makes the next step local and low-friction without demanding a calendar meeting."
+          }
+        ],
+        "surviving_angle": "¿Las 620 DTE del mes ya les están complicando las notas de remisión en los despachos, o todavía lo resuelven sin frenar a los motoristas?",
+        "field_questions": [
+          "What happens when DTE volume gets close to the current limit? (¿Qué pasa cuando el volumen de DTE se acerca al límite actual?)",
+          "How are remission notes handled during a busy dispatch day? (¿Cómo resuelven las notas de remisión cuando hay mucho despacho?)",
+          "What, if anything, would make changing the current process worthwhile for the owner? (¿Qué tendría que mejorar para que al dueño le valga la pena cambiar el proceso actual?)"
+        ]
+      }
+    },
+    "ACC-015": {
+      "hypothesis_id": "HYP-ACC-015",
+      "account_id": "ACC-015",
+      "company_name": "Café & Tostaduría Ataco",
+      "cohort_slug": "smb_owners",
+      "signal_type": "usage_spike",
+      "priority_tier": "P2",
+      "needs_human_review": false,
+      "latency_ms": 15099,
+      "est_tokens_in": 1133,
+      "est_tokens_out": 937,
+      "est_api_cost_usd": 0.000732,
+      "mode": "codex_cli_cached",
+      "evaluation": {
+        "arm_a_opener_es": "Hola, equipo de Café & Tostaduría Ataco: vimos su empresa y creemos que podemos ayudarles a optimizar su flujo de trabajo y escalar el negocio. ¿Agendamos una llamada rápida de 30 minutos para mostrarles nuestra plataforma?",
+        "arm_a_stiffness_flags": [
+          "Unnatural pronoun mix: switches between formal plural «su» and informal «les».",
+          "Literal SaaS calques: «optimizar su flujo de trabajo», «escalar el negocio» and «agendamos una llamada rápida».",
+          "Missing local operational vocabulary: no mention of DGII, DTE, factura electrónica, or declaración mensual.",
+          "Ignores cash-flow sensitivity: offers no concrete, low-cost reason to spend time or money.",
+          "Generic US SaaS CTA: asks for a 30-minute call instead of offering a quick WhatsApp or DTE check."
+        ],
+        "arm_a_stiffness_score": 5,
+        "arm_a_do_nothing_score": 5,
+        "arm_b_opener_es": "Hola, ¿cómo están? Vimos que en los últimos 30 días emitieron 340 DTE y que hay 6 personas usando la cuenta. ¿Cómo les está funcionando la factura electrónica con la DGII en el día a día? Si les sirve, revisamos por WhatsApp si hay algo en ese movimiento que les ayude con el cierre o la declaración mensual. Sin compromiso; la idea es ver si les ahorra trabajo antes de hablar de cualquier costo.",
+        "arm_b_opener_en_gloss": "Hi, how’s it going? We noticed you issued 340 DTEs in the past 30 days and six people are using the account. How is electronic invoicing with DGII working day to day? If useful, we can check over WhatsApp whether anything in that activity could help with month-end or the monthly filing—no commitment, and we’d first see if it saves work before discussing cost.",
+        "arm_b_stiffness_flags": [
+          "No material register stiffness: uses a conversational plural greeting and local DTE, DGII, WhatsApp, and monthly filing vocabulary.",
+          "Acknowledges cash-flow sensitivity by offering to check for saved work before discussing cost.",
+          "Low-friction CTA invites a WhatsApp review rather than a scheduled demo."
+        ],
+        "arm_b_stiffness_score": 1,
+        "arm_b_do_nothing_score": 2,
+        "operator_relief": "The person handling invoices wants fewer repetitive DTE checks and a cleaner month-end close, with less back-and-forth to prepare the monthly filing.",
+        "owner_friction": "The owner may leave things as they are if the current process works well enough, the savings are unclear, or another subscription feels like a fixed cost with no immediate payoff.",
+        "register_rewrites": [
+          {
+            "stiff_phrase": "¿Agendamos una llamada rápida de 30 minutos?",
+            "salvadoran_rewrite": "Si les sirve, lo revisamos por WhatsApp en unos minutos.",
+            "why_en": "Offers a familiar, lower-effort next step instead of a formal demo booking."
+          },
+          {
+            "stiff_phrase": "optimizar su flujo de trabajo y escalar el negocio",
+            "salvadoran_rewrite": "revisar si pueden sacar más rápido el cierre y la declaración mensual",
+            "why_en": "Names a concrete local task instead of broad translated SaaS promises."
+          }
+        ],
+        "surviving_angle": "340 DTEs in 30 days may mean the month-end workload is growing—would a quick WhatsApp check show whether the current setup is saving the team time?",
+        "field_questions": [
+          "What part of issuing and checking DTEs takes the most time in a typical week? (¿Qué parte de emitir y revisar los DTE les quita más tiempo en una semana normal?)",
+          "How do you currently prepare for the monthly filing, and who is involved? (¿Cómo se preparan para la declaración mensual y quiénes participan?)",
+          "What would need to be true for you to consider changing the current process or adding a paid tool?"
+        ]
+      }
+    },
+    "ACC-017": {
+      "hypothesis_id": "HYP-ACC-017",
+      "account_id": "ACC-017",
+      "company_name": "Estudio Contable Flor Blanca",
+      "cohort_slug": "accounting_clerks",
+      "signal_type": "usage_spike",
+      "priority_tier": "P2",
+      "needs_human_review": false,
+      "latency_ms": 13473,
+      "est_tokens_in": 1132,
+      "est_tokens_out": 850,
+      "est_api_cost_usd": 0.00068,
+      "mode": "codex_cli_cached",
+      "evaluation": {
+        "arm_a_opener_es": "Hola, equipo de Estudio Contable Flor Blanca. Ayudamos a firmas contables a optimizar su flujo de trabajo y escalar sus operaciones. ¿Agendamos una llamada de 30 minutos para mostrarles cómo nuestra plataforma puede ayudarles?",
+        "arm_a_stiffness_flags": [
+          "Tuteo implícito en “ayudamos” mezclado con el formal “les”; el trato no queda definido.",
+          "“Optimizar su flujo de trabajo” y “escalar sus operaciones” son calcos típicos de SaaS en español.",
+          "No menciona DGII, DTE, factura electrónica, declaración mensual ni WhatsApp.",
+          "No reconoce la sensibilidad al costo ni compara el valor con el portal gratuito de la DGII.",
+          "Propone una demo genérica de 30 minutos en vez de una revisión breve por WhatsApp."
+        ],
+        "arm_a_stiffness_score": 5,
+        "arm_a_do_nothing_score": 4,
+        "arm_b_opener_es": "Hola, Jonas. Vi que en Estudio Contable Flor Blanca están moviendo bastante DTE: 365 en el último mes y 7 personas activas. Se acerca la declaración mensual y quería preguntarte si ese volumen les está llevando más tiempo para revisar facturas y cuadrar todo con la DGII. Si te sirve, podemos revisar por WhatsApp un caso concreto y ver si les ahorra trabajo; si ya lo tienen resuelto, todo bien.",
+        "arm_b_opener_en_gloss": "Hi, Jonas. I noticed Estudio Contable Flor Blanca handled 365 DTEs last month, with seven people active. With the monthly filing coming up, is reviewing invoices and reconciling everything with DGII taking more time? If useful, we can check one real case over WhatsApp and see whether it saves work; if you already have it covered, no problem.",
+        "arm_b_stiffness_flags": [
+          "Assumes Jonas is the recipient and that the monthly declaration is approaching; validate timing and contact role before sending."
+        ],
+        "arm_b_stiffness_score": 1,
+        "arm_b_do_nothing_score": 2,
+        "operator_relief": "Spend less time checking DTEs, resolving invoice mismatches, and getting the monthly DGII declaration ready.",
+        "owner_friction": "The free DGII portal may be enough, and any subscription has to justify itself against tight monthly cash flow and staff costs.",
+        "register_rewrites": [
+          {
+            "stiff_phrase": "“optimizar su flujo de trabajo”",
+            "salvadoran_rewrite": "“quitarse revisiones repetidas de DTE”",
+            "why_en": "Names a concrete task instead of using a translated SaaS slogan."
+          },
+          {
+            "stiff_phrase": "“¿Agendamos una llamada de 30 minutos?”",
+            "salvadoran_rewrite": "“¿Revisamos por WhatsApp un DTE que les esté dando problema?”",
+            "why_en": "Offers a small, familiar next step tied to the operator’s work."
+          }
+        ],
+        "surviving_angle": "“Con 365 DTEs al mes, ¿qué parte de la revisión antes de declarar con la DGII todavía les quita tiempo?”",
+        "field_questions": [
+          "Which part of the monthly DTE and DGII process takes the most staff time? (¿Qué parte del proceso mensual de DTE y DGII les toma más tiempo?)",
+          "How do you currently handle invoice mismatches or corrections? (¿Cómo resuelven hoy diferencias o correcciones en las facturas?)",
+          "What would need to be true for a paid tool to be worth considering alongside the free DGII portal? (¿Qué tendría que resolver una herramienta pagada para que valga la pena junto al portal gratuito de la DGII?)"
+        ]
+      }
+    },
+    "ACC-019": {
+      "hypothesis_id": "HYP-ACC-019",
+      "account_id": "ACC-019",
+      "company_name": "Envíos Rápidos Nacionales",
+      "cohort_slug": "logistics_ops",
+      "signal_type": "usage_spike",
+      "priority_tier": "P2",
+      "needs_human_review": false,
+      "latency_ms": 13666,
+      "est_tokens_in": 1118,
+      "est_tokens_out": 910,
+      "est_api_cost_usd": 0.000714,
+      "mode": "codex_cli_cached",
+      "evaluation": {
+        "arm_a_opener_es": "Hola, equipo de Envíos Rápidos Nacionales: ayudamos a empresas de logística a optimizar su flujo de trabajo y escalar sus operaciones. ¿Agendamos una llamada rápida de 30 minutos para mostrarles cómo podemos mejorar la productividad de su equipo?",
+        "arm_a_stiffness_flags": [
+          "Unnatural pronoun mix: generic team greeting followed by informal «les» without a clear local register",
+          "Literal English SaaS calques: «optimizar su flujo de trabajo» and «escalar sus operaciones»",
+          "Missing local operational vocabulary: no DGII, DTE, factura electrónica, declaración mensual, or WhatsApp",
+          "No sensitivity to local cash flow or the cost of labor",
+          "Generic US SaaS CTA: asks for a 30-minute call instead of a low-friction WhatsApp or DTE check"
+        ],
+        "arm_a_stiffness_score": 5,
+        "arm_a_do_nothing_score": 4,
+        "arm_b_opener_es": "Hola, ¿cómo están? Vi que Envíos Rápidos Nacionales está moviendo bastante factura electrónica: 425 DTE en los últimos 30 días y 12 personas usando la cuenta cada semana. En una operación con tantas salidas, las notas de remisión y la revisión para DGII pueden quitar tiempo al despacho. ¿Les serviría que revisemos por WhatsApp un flujo de DTE y remisiones, sin compromiso, para ver si hay algún paso que se pueda simplificar?",
+        "arm_b_opener_en_gloss": "Hi, how are you? I saw Envíos Rápidos Nacionales has been processing a lot of electronic invoices: 425 DTEs in the past 30 days, with 12 people using the account weekly. At that dispatch volume, delivery notes and DGII checks can take time away from operations. Would it help to review your DTE and delivery-note workflow over WhatsApp, with no commitment, and see whether any step could be simpler?",
+        "arm_b_stiffness_flags": [
+          "Could still be more specific about the monthly declaration workflow and whether remisión processing actually slows dispatch"
+        ],
+        "arm_b_stiffness_score": 1,
+        "arm_b_do_nothing_score": 3,
+        "operator_relief": "Keep DTEs and notas de remisión moving with dispatch, and reduce the time staff spend checking or correcting documents during busy routes.",
+        "owner_friction": "The current process may feel good enough; changing it could disrupt dispatch, require staff training, or add a cost that is hard to justify against tight monthly cash flow.",
+        "register_rewrites": [
+          {
+            "stiff_phrase": "«optimizar su flujo de trabajo»",
+            "salvadoran_rewrite": "«ver si hay algún paso de facturación o remisión que se pueda simplificar»",
+            "why_en": "Names a concrete task and sounds like a practical check rather than translated SaaS jargon."
+          },
+          {
+            "stiff_phrase": "«¿Agendamos una llamada rápida de 30 minutos?»",
+            "salvadoran_rewrite": "«¿Le parece si revisamos por WhatsApp un DTE o una nota de remisión?»",
+            "why_en": "Offers a familiar, low-effort next step tied to the operator’s actual documents."
+          }
+        ],
+        "surviving_angle": "Con 425 DTEs al mes, vale la pena revisar si las notas de remisión están quitándole tiempo al despacho; «¿lo vemos por WhatsApp?»",
+        "field_questions": [
+          "What usually happens between a dispatch leaving and its DTE or delivery note being completed? (¿Cómo lo hacen hoy?)",
+          "Where, if anywhere, do document checks or corrections slow the team down? (¿En qué parte se les atrasa?)",
+          "What would need to be true for a change to this process to feel worthwhile? (¿Qué tendría que mejorar para que valga la pena?)"
+        ]
+      }
+    }
+  },
+  "by_cohort": {
+    "smb_owners": {
+      "hypothesis_id": "HYP-ACC-001",
+      "account_id": "ACC-001",
+      "company_name": "Ferretería El Sol",
+      "cohort_slug": "smb_owners",
+      "signal_type": "dte_limit_hit",
+      "priority_tier": "P1",
+      "needs_human_review": false,
+      "latency_ms": 14376,
+      "est_tokens_in": 1130,
+      "est_tokens_out": 900,
+      "est_api_cost_usd": 0.000709,
+      "mode": "codex_cli_cached",
+      "evaluation": {
+        "arm_a_opener_es": "Hola, equipo de Ferretería El Sol: ayudo a negocios como el suyo a optimizar sus procesos y escalar sus operaciones. ¿Agendamos una llamada de 30 minutos para mostrarles cómo podemos impulsar el crecimiento de su empresa?",
+        "arm_a_stiffness_flags": [
+          "Unnatural pronoun mix: formal «su» alongside informal «podemos» implied as a generic pitch voice.",
+          "Literal English SaaS calques: «optimizar sus procesos», «escalar sus operaciones» and «impulsar el crecimiento».",
+          "No local operational vocabulary: no DGII, DTE, factura electrónica or WhatsApp.",
+          "No acknowledgment of tight cash flow or subscription sensitivity.",
+          "Generic US SaaS CTA: asks for a 30-minute call instead of a low-friction WhatsApp or DTE check."
+        ],
+        "arm_a_stiffness_score": 5,
+        "arm_a_do_nothing_score": 4,
+        "arm_b_opener_es": "Hola, ¿qué tal? Vi que Ferretería El Sol ya lleva bastante movimiento de factura electrónica. Si esos 495 DTE de los últimos 30 días ya les están topando el límite, puedo revisar con ustedes por WhatsApp qué opción tienen para seguir facturando sin meterse de entrada en otro gasto fijo. ¿Les sirve que lo veamos?",
+        "arm_b_opener_en_gloss": "Hi, how’s it going? I noticed Ferretería El Sol has solid e-invoice activity. If those 495 DTEs in the last 30 days are bringing you up against the limit, I can check over WhatsApp what options you have to keep invoicing without taking on another fixed cost upfront. Would it help to look at it together?",
+        "arm_b_stiffness_flags": [
+          "Somewhat broad «qué opción tienen»; a concrete next step or exact limit is not verified.",
+          "Does not name DGII or monthly declaration, though it uses local DTE and factura electrónica terms."
+        ],
+        "arm_b_stiffness_score": 1,
+        "arm_b_do_nothing_score": 2,
+        "operator_relief": "Keep issuing electronic invoices when volume is near the limit, with less manual checking and fewer interruptions to the day’s sales.",
+        "owner_friction": "The owner may avoid a new subscription or a sales conversation if the limit has not caused a real interruption and the cost or benefit is unclear.",
+        "register_rewrites": [
+          {
+            "stiff_phrase": "«Agendamos una llamada de 30 minutos»",
+            "salvadoran_rewrite": "«Si le parece, revisamos por WhatsApp si ya están cerca del límite de DTE.»",
+            "why_en": "A short, specific WhatsApp check asks for less time and ties the conversation to an actual invoicing concern."
+          },
+          {
+            "stiff_phrase": "«Optimizar sus procesos y escalar sus operaciones»",
+            "salvadoran_rewrite": "«Seguir facturando cuando se acerquen al límite, sin sumar otro gasto fijo de entrada.»",
+            "why_en": "It replaces vague SaaS promises with the immediate operational outcome and acknowledges cash-flow pressure."
+          }
+        ],
+        "surviving_angle": "“At 495 DTEs in 30 days, check whether Ferretería El Sol is nearing its invoicing limit before adding another fixed cost.”",
+        "field_questions": [
+          "What happens in your day when electronic invoicing gets close to its limit? (¿Qué pasa en el día a día cuando la factura electrónica se acerca al límite?)",
+          "How do you currently keep track of DTE volume and any monthly DGII tasks? (¿Cómo llevan el control de los DTE y de las gestiones mensuales con la DGII?)",
+          "What would need to be clear for you to consider paying for help with this? (¿Qué tendría que quedar claro para considerar pagar por ayuda con esto?)"
+        ]
+      }
+    },
+    "accounting_clerks": {
+      "hypothesis_id": "HYP-ACC-002",
+      "account_id": "ACC-002",
+      "company_name": "Despacho Contable Morales & Asociados",
+      "cohort_slug": "accounting_clerks",
+      "signal_type": "dte_limit_hit",
+      "priority_tier": "P1",
+      "needs_human_review": false,
+      "latency_ms": 13697,
+      "est_tokens_in": 1134,
+      "est_tokens_out": 854,
+      "est_api_cost_usd": 0.000682,
+      "mode": "codex_cli_cached",
+      "evaluation": {
+        "arm_a_opener_es": "Hola, equipo de Despacho Contable Morales & Asociados. Ayudamos a firmas contables a optimizar sus procesos y escalar su negocio. ¿Podemos agendar una llamada rápida de 30 minutos para mostrarles cómo funciona nuestra plataforma?",
+        "arm_a_stiffness_flags": [
+          "Unnatural pronoun mix: formal “les” alongside generic translated SaaS phrasing.",
+          "Literal English SaaS calques: “optimizar sus procesos” and “escalar su negocio.”",
+          "Missing local operational vocabulary: no mention of DGII, DTE, factura electrónica, or declaraciones mensuales.",
+          "Ignores local cash-flow sensitivity and the free DGII portal.",
+          "Generic US SaaS CTA: asks for a 30-minute call instead of offering a low-friction WhatsApp or DTE check."
+        ],
+        "arm_a_stiffness_score": 5,
+        "arm_a_do_nothing_score": 5,
+        "arm_b_opener_es": "Hola, ¿cómo están? Vi que el despacho ya registró unos 510 DTE en el último mes. Con el ritmo de las declaraciones mensuales ante la DGII, quería preguntarles qué parte se les está haciendo más pesada. Si les sirve, podemos revisar por WhatsApp cómo están llevando las facturas electrónicas y ver si hay algo que les quite trabajo; la idea es que el ahorro de tiempo sí justifique cualquier costo frente al portal gratuito de la DGII.",
+        "arm_b_opener_en_gloss": "Hi, how are things? I noticed the firm recorded about 510 DTEs last month. With the monthly DGII filings, I wanted to ask which part is taking the most effort. If useful, we can review your electronic invoices over WhatsApp and see whether anything would save work enough to justify a cost versus the free DGII portal.",
+        "arm_b_stiffness_flags": [],
+        "arm_b_stiffness_score": 0,
+        "arm_b_do_nothing_score": 3,
+        "operator_relief": "Less time checking and organizing client DTEs around monthly DGII declaration deadlines, with fewer repetitive steps for the accounting staff.",
+        "owner_friction": "The free DGII portal may be enough, and a new fee can feel hard to justify against tight cash flow unless the time saved is clear and repeatable.",
+        "register_rewrites": [
+          {
+            "stiff_phrase": "¿Podemos agendar una llamada rápida de 30 minutos?",
+            "salvadoran_rewrite": "Si les sirve, lo revisamos por WhatsApp en unos minutos.",
+            "why_en": "Keeps the next step informal, brief, and easy to fit around client work."
+          },
+          {
+            "stiff_phrase": "Ayudamos a firmas contables a optimizar sus procesos y escalar su negocio.",
+            "salvadoran_rewrite": "Ayudamos a ordenar las facturas electrónicas y el trabajo de DTE para las declaraciones mensuales ante la DGII.",
+            "why_en": "Replaces vague SaaS claims with the local documents and deadline the team handles."
+          }
+        ],
+        "surviving_angle": "“Con 510 DTE al mes, ¿qué parte del cierre para la declaración ante la DGII todavía les consume más tiempo?”",
+        "field_questions": [
+          "How do staff currently divide DTE work across clients during the monthly declaration period? (¿Cómo se reparten el trabajo de DTE entre clientes?)",
+          "Which steps, if any, tend to create extra work or delays? (¿Qué pasos les suelen generar más trabajo o atrasos?)",
+          "What would the owner need to see before paying for a tool when the DGII portal is free? (¿Qué tendría que ver el dueño para pagar una herramienta si el portal de la DGII es gratis?)"
+        ]
+      }
+    },
+    "logistics_ops": {
+      "hypothesis_id": "HYP-ACC-003",
+      "account_id": "ACC-003",
+      "company_name": "Distribuidora Cuscatlán Express",
+      "cohort_slug": "logistics_ops",
+      "signal_type": "dte_limit_hit",
+      "priority_tier": "P1",
+      "needs_human_review": false,
+      "latency_ms": 14440,
+      "est_tokens_in": 1122,
+      "est_tokens_out": 936,
+      "est_api_cost_usd": 0.00073,
+      "mode": "codex_cli_cached",
+      "evaluation": {
+        "arm_a_opener_es": "Hola, equipo de Distribuidora Cuscatlán Express. Como responsable de logística, ¿te gustaría optimizar tu flujo de trabajo y escalar tu operación? Agenda una llamada rápida de 30 minutos para ver cómo nuestra plataforma puede ayudarte.",
+        "arm_a_stiffness_flags": [
+          "Unnatural pronoun mix: “equipo”/formal context followed by “te gustaría”",
+          "Literal SaaS calques: “optimizar tu flujo de trabajo” and “escalar tu operación”",
+          "No local operational vocabulary: no DGII, DTE, factura electrónica, notas de remisión, or WhatsApp",
+          "No local cash-flow sensitivity or specific cost context",
+          "Generic US SaaS CTA: asks for a 30-minute call"
+        ],
+        "arm_a_stiffness_score": 5,
+        "arm_a_do_nothing_score": 4,
+        "arm_b_opener_es": "Hola, ¿cómo están? Vi que Distribuidora Cuscatlán Express ya está moviendo bastante DTE. Si las 620 facturas de estos últimos 30 días les están topando el límite, podemos revisar por WhatsApp si también les afecta la emisión de notas de remisión para los despachos. La idea es ver si les quita trabajo sin meter otro costo o frenar a los motoristas. ¿Les sirve que lo revisemos por aquí?",
+        "arm_b_opener_en_gloss": "Hi, I noticed Distribuidora Cuscatlán Express is already handling a high volume of DTEs. If the 620 invoices from the last 30 days are putting you near the limit, we can check over WhatsApp whether dispatch remission notes are affected too—without adding cost or slowing drivers. Would it help to review it here?",
+        "arm_b_stiffness_flags": [
+          "Uses local operating terms: DTE, notas de remisión, despachos, and motoristas",
+          "References the observed 620-DTE usage signal and frames the issue as a check, not an assumed problem",
+          "Uses a low-friction WhatsApp CTA instead of a scheduled demo",
+          "Acknowledges cost and driver-time concerns without claiming a specific wage saving",
+          "Still assumes the account may be near a limit; confirm whether that limit affects dispatch or remission notes"
+        ],
+        "arm_b_stiffness_score": 1,
+        "arm_b_do_nothing_score": 2,
+        "operator_relief": "Keep DTE issuance and dispatch remission notes moving at high volume without adding steps that hold up drivers or create extra reconciliation work.",
+        "owner_friction": "The owner may see the current setup as good enough and avoid a change that could add cost, training, or disruption during dispatch.",
+        "register_rewrites": [
+          {
+            "stiff_phrase": "¿Te gustaría optimizar tu flujo de trabajo?",
+            "salvadoran_rewrite": "¿Les está quitando tiempo emitir las facturas y notas de remisión de cada despacho?",
+            "why_en": "Names the actual paperwork and asks about a concrete operational cost in time."
+          },
+          {
+            "stiff_phrase": "Agenda una llamada rápida de 30 minutos.",
+            "salvadoran_rewrite": "Si les sirve, lo revisamos por WhatsApp en unos minutos.",
+            "why_en": "Makes the next step local and low-friction without demanding a calendar meeting."
+          }
+        ],
+        "surviving_angle": "¿Las 620 DTE del mes ya les están complicando las notas de remisión en los despachos, o todavía lo resuelven sin frenar a los motoristas?",
+        "field_questions": [
+          "What happens when DTE volume gets close to the current limit? (¿Qué pasa cuando el volumen de DTE se acerca al límite actual?)",
+          "How are remission notes handled during a busy dispatch day? (¿Cómo resuelven las notas de remisión cuando hay mucho despacho?)",
+          "What, if anything, would make changing the current process worthwhile for the owner? (¿Qué tendría que mejorar para que al dueño le valga la pena cambiar el proceso actual?)"
+        ]
+      }
+    }
+  },
+  "by_scenario": {
+    "dte_invoicing": {
+      "scenario_id": "dte_invoicing",
+      "title": "DTE Electronic Invoicing & Tax Sync",
+      "accounts_tested": 6,
+      "arm_a_avg_stiffness_score": 5.0,
+      "arm_b_avg_stiffness_score": 0.83,
+      "stiffness_reduction_pct": 83.4,
+      "arm_a_avg_do_nothing": 4.33,
+      "arm_b_avg_do_nothing": 2.33,
+      "avg_latency_ms": 14125.2,
+      "avg_est_api_cost_usd": 0.000708,
+      "persona_name_leaks": 1,
+      "sample_run": {
+        "hypothesis_id": "HYP-ACC-001",
+        "account_id": "ACC-001",
+        "company_name": "Ferretería El Sol",
+        "cohort_slug": "smb_owners",
+        "signal_type": "dte_limit_hit",
+        "priority_tier": "P1",
+        "needs_human_review": false,
+        "latency_ms": 14376,
+        "est_tokens_in": 1130,
+        "est_tokens_out": 900,
+        "est_api_cost_usd": 0.000709,
+        "mode": "codex_cli_cached",
+        "evaluation": {
+          "arm_a_opener_es": "Hola, equipo de Ferretería El Sol: ayudo a negocios como el suyo a optimizar sus procesos y escalar sus operaciones. ¿Agendamos una llamada de 30 minutos para mostrarles cómo podemos impulsar el crecimiento de su empresa?",
+          "arm_a_stiffness_flags": [
+            "Unnatural pronoun mix: formal «su» alongside informal «podemos» implied as a generic pitch voice.",
+            "Literal English SaaS calques: «optimizar sus procesos», «escalar sus operaciones» and «impulsar el crecimiento».",
+            "No local operational vocabulary: no DGII, DTE, factura electrónica or WhatsApp.",
+            "No acknowledgment of tight cash flow or subscription sensitivity.",
+            "Generic US SaaS CTA: asks for a 30-minute call instead of a low-friction WhatsApp or DTE check."
+          ],
+          "arm_a_stiffness_score": 5,
+          "arm_a_do_nothing_score": 4,
+          "arm_b_opener_es": "Hola, ¿qué tal? Vi que Ferretería El Sol ya lleva bastante movimiento de factura electrónica. Si esos 495 DTE de los últimos 30 días ya les están topando el límite, puedo revisar con ustedes por WhatsApp qué opción tienen para seguir facturando sin meterse de entrada en otro gasto fijo. ¿Les sirve que lo veamos?",
+          "arm_b_opener_en_gloss": "Hi, how’s it going? I noticed Ferretería El Sol has solid e-invoice activity. If those 495 DTEs in the last 30 days are bringing you up against the limit, I can check over WhatsApp what options you have to keep invoicing without taking on another fixed cost upfront. Would it help to look at it together?",
+          "arm_b_stiffness_flags": [
+            "Somewhat broad «qué opción tienen»; a concrete next step or exact limit is not verified.",
+            "Does not name DGII or monthly declaration, though it uses local DTE and factura electrónica terms."
+          ],
+          "arm_b_stiffness_score": 1,
+          "arm_b_do_nothing_score": 2,
+          "operator_relief": "Keep issuing electronic invoices when volume is near the limit, with less manual checking and fewer interruptions to the day’s sales.",
+          "owner_friction": "The owner may avoid a new subscription or a sales conversation if the limit has not caused a real interruption and the cost or benefit is unclear.",
+          "register_rewrites": [
+            {
+              "stiff_phrase": "«Agendamos una llamada de 30 minutos»",
+              "salvadoran_rewrite": "«Si le parece, revisamos por WhatsApp si ya están cerca del límite de DTE.»",
+              "why_en": "A short, specific WhatsApp check asks for less time and ties the conversation to an actual invoicing concern."
+            },
+            {
+              "stiff_phrase": "«Optimizar sus procesos y escalar sus operaciones»",
+              "salvadoran_rewrite": "«Seguir facturando cuando se acerquen al límite, sin sumar otro gasto fijo de entrada.»",
+              "why_en": "It replaces vague SaaS promises with the immediate operational outcome and acknowledges cash-flow pressure."
+            }
+          ],
+          "surviving_angle": "“At 495 DTEs in 30 days, check whether Ferretería El Sol is nearing its invoicing limit before adding another fixed cost.”",
+          "field_questions": [
+            "What happens in your day when electronic invoicing gets close to its limit? (¿Qué pasa en el día a día cuando la factura electrónica se acerca al límite?)",
+            "How do you currently keep track of DTE volume and any monthly DGII tasks? (¿Cómo llevan el control de los DTE y de las gestiones mensuales con la DGII?)",
+            "What would need to be clear for you to consider paying for help with this? (¿Qué tendría que quedar claro para considerar pagar por ayuda con esto?)"
+          ]
+        }
+      }
+    },
+    "whatsapp_crm_ops": {
+      "scenario_id": "whatsapp_crm_ops",
+      "title": "WhatsApp-to-CRM Order & Delivery Ops",
+      "accounts_tested": 2,
+      "arm_a_avg_stiffness_score": 4.5,
+      "arm_b_avg_stiffness_score": 0.0,
+      "stiffness_reduction_pct": 100.0,
+      "arm_a_avg_do_nothing": 3.5,
+      "arm_b_avg_do_nothing": 2.5,
+      "avg_latency_ms": 15100.0,
+      "avg_est_api_cost_usd": 0.000583,
+      "persona_name_leaks": 0,
+      "sample_run": {
+        "scenario_id": "whatsapp_crm_ops",
+        "hypothesis_id": "HYP-WHAT-ACC-006",
+        "account_id": "ACC-006",
+        "company_name": "Importadora La Libertad",
+        "cohort_slug": "logistics_ops",
+        "latency_ms": 14898,
+        "est_api_cost_usd": 0.000589,
+        "mode": "codex_cli_cached",
+        "evaluation": {
+          "arm_a_opener_es": "Hola, ¿cómo están? Ayudamos a empresas como Importadora La Libertad a optimizar su flujo de pedidos y escalar su negocio con una solución integral de CRM. ¿Agendamos una demo de 30 minutos por Zoom para mostrarles cómo podemos transformar sus operaciones?",
+          "arm_a_stiffness_flags": [
+            "Literal English SaaS calques: “optimizar su flujo,” “escalar su negocio,” and “solución integral”",
+            "Generic SaaS CTA asks for a 30-minute Zoom demo",
+            "Does not address WhatsApp number continuity, warehouse retraining, or seat-based CRM cost",
+            "Missing local workflow terms such as despacho, notas de remisión, and motoristas"
+          ],
+          "arm_a_stiffness_score": 5,
+          "arm_a_do_nothing_score": 2,
+          "arm_b_opener_es": "Buenas, equipo de Importadora La Libertad. ¿Cómo están llevando hoy los pedidos que entran por WhatsApp hasta el despacho y la entrega, incluidas las notas de remisión para los motoristas? Estamos evaluando una forma de ordenar ese seguimiento en un CRM sin cambiar el número de WhatsApp. Si les sirve, podemos revisar por aquí un pedido de ejemplo y ver si encaja con cómo trabajan; sin compromiso de mover todo ni de agregar usuarios pagados de entrada.",
+          "arm_b_opener_en_gloss": "Hello, Importadora La Libertad team. How are you currently taking orders that come in through WhatsApp through dispatch and delivery, including delivery notes for drivers? We’re evaluating a way to organize that tracking in a CRM without changing the WhatsApp number. If useful, we can review one sample order here and see whether it fits how you work, with no commitment to move everything or add paid seats upfront.",
+          "arm_b_stiffness_flags": [],
+          "arm_b_stiffness_score": 0,
+          "arm_b_do_nothing_score": 2,
+          "operator_relief": "Keeps the active WhatsApp number and familiar order flow while giving the 16-person team a shared view from incoming pedido to dispatch and delivery.",
+          "owner_friction": "Even with 580 monthly orders, setup, staff retraining, and recurring per-seat fees may outweigh the benefit if the current WhatsApp process is working adequately.",
+          "register_rewrites": [
+            {
+              "stiff_phrase": "Optimizar su flujo de pedidos",
+              "salvadoran_rewrite": "Ordenar el seguimiento de los pedidos que entran por WhatsApp",
+              "why_en": "Uses plain operational language and names the actual channel."
+            },
+            {
+              "stiff_phrase": "Agendamos una demo de 30 minutos por Zoom",
+              "salvadoran_rewrite": "Si les sirve, revisamos por aquí un pedido de ejemplo",
+              "why_en": "Offers a low-friction WhatsApp check instead of a generic meeting."
+            }
+          ],
+          "surviving_angle": "Show whether one WhatsApp order can be tracked through despacho and entrega, with its nota de remisión, without changing the number or forcing all 16 users onto paid seats.",
+          "field_questions": [
+            "¿Cómo pasan hoy un pedido de WhatsApp desde que lo reciben hasta que se entrega?",
+            "¿En qué parte del proceso suelen tener que volver a buscar información o confirmar algo con bodega o con los motoristas?",
+            "Si revisáramos un pedido reciente, ¿qué tendría que quedar registrado para que les resultara útil?"
+          ]
+        }
+      }
+    },
+    "payroll_isss_afp": {
+      "scenario_id": "payroll_isss_afp",
+      "title": "SMB Payroll, ISSS & AFP Compliance",
+      "accounts_tested": 2,
+      "arm_a_avg_stiffness_score": 4.5,
+      "arm_b_avg_stiffness_score": 0.0,
+      "stiffness_reduction_pct": 100.0,
+      "arm_a_avg_do_nothing": 3.0,
+      "arm_b_avg_do_nothing": 3.5,
+      "avg_latency_ms": 14650.5,
+      "avg_est_api_cost_usd": 0.000557,
+      "persona_name_leaks": 0,
+      "sample_run": {
+        "scenario_id": "payroll_isss_afp",
+        "hypothesis_id": "HYP-PAYR-ACC-004",
+        "account_id": "ACC-004",
+        "company_name": "Clínica Dental Escalón",
+        "cohort_slug": "smb_owners",
+        "latency_ms": 13340,
+        "est_api_cost_usd": 0.000528,
+        "mode": "codex_cli_cached",
+        "evaluation": {
+          "arm_a_opener_es": "Hola, Clínica Dental Escalón. Ayudamos a optimizar su flujo de nómina y escalar su negocio con una solución integral. ¿Podemos agendar una demo de 30 minutos para mostrarles cómo automatizar sus procesos?",
+          "arm_a_stiffness_flags": [
+            "Calco SaaS: «optimizar su flujo» y «escalar su negocio»",
+            "Vocabulario operativo local ausente: no menciona planilla, quincena, ISSS ni AFP",
+            "No reconoce el costo mensual de planilla ni la sensibilidad a interrupciones",
+            "CTA de demo de 30 minutos, con más fricción que una consulta por WhatsApp"
+          ],
+          "arm_a_stiffness_score": 4,
+          "arm_a_do_nothing_score": 4,
+          "arm_b_opener_es": "Buen día, equipo de Clínica Dental Escalón. ¿Cómo están llevando la planilla de sus 7 colaboradores y los pagos de ISSS y AFP: con Excel o con apoyo de contador? Si les sirve, podemos revisar por WhatsApp qué les toma más tiempo y si hay algo que se pueda simplificar sin cambiar su proceso de golpe.",
+          "arm_b_opener_en_gloss": "Good morning, Clínica Dental Escalón team. How are you handling payroll for your seven employees and ISSS and AFP payments: with Excel or help from an accountant? If useful, we can review by WhatsApp what takes the most time and whether anything can be simplified without abruptly changing your process.",
+          "arm_b_stiffness_flags": [],
+          "arm_b_stiffness_score": 0,
+          "arm_b_do_nothing_score": 3,
+          "operator_relief": "Could reduce time spent checking payroll and ISSS/AFP tasks while preserving the current Excel or accountant workflow during an initial review.",
+          "owner_friction": "Any new monthly cost competes with tight cash flow; changing a working process or risking payroll disruption may feel harder than continuing with Excel or an accountant.",
+          "register_rewrites": [
+            {
+              "stiff_phrase": "Optimice su flujo de nómina",
+              "salvadoran_rewrite": "Revise cómo están llevando la planilla y la quincena",
+              "why_en": "Uses familiar payroll terms and invites a practical check instead of a vague SaaS promise."
+            },
+            {
+              "stiff_phrase": "Agende una demo de 30 minutos",
+              "salvadoran_rewrite": "Si les sirve, lo vemos por WhatsApp en unos mensajes",
+              "why_en": "Keeps the next step low effort and fits common local business communication."
+            }
+          ],
+          "surviving_angle": "Offer a brief WhatsApp review of the existing planilla and ISSS/AFP routine, focused on time spent and possible errors, with no assumption that the clinic wants to replace its accountant or Excel.",
+          "field_questions": [
+            "¿Cómo llevan hoy la planilla y las gestiones de ISSS y AFP?",
+            "¿Qué parte del proceso les toma más tiempo durante la quincena?",
+            "Cuando algo se atrasa o hay que corregirlo, ¿cómo lo resuelven actualmente?"
+          ]
+        }
+      }
+    }
+  }
+}
